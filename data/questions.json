@@ -1,0 +1,20 @@
+[
+  {
+    "question_id": "Q01",
+    "standard_code": "9수03-04",
+    "standard_text": "삼각형의 합동 조건을 이해하고, 이를 이용하여 두 삼각형이 합동인지 판별할 수 있다.",
+    "prompt": "△ABC, △DEF에서 AB=DE=5cm, BC=EF=7cm, ∠B=∠E=50°이다. 합동 여부와 그 조건을 설명하라.",
+    "reference_answer": "AB=DE, BC=EF, ∠B=∠E이며 두 변 사이의 각이 같으므로 SAS 합동. △ABC≡△DEF.",
+    "source": "https://whatquiz.co.kr/curriculum/2022/middle/math/03-04/ (기존 학습지 예시 1, 3의 요약; 실제 평가에는 교사가 출처·사용 적절성 확인 후 등록)",
+    "max_score": 10
+  },
+  {
+    "question_id": "Q02",
+    "standard_code": "9수03-04",
+    "standard_text": "삼각형의 합동 조건을 이해하고, 이를 이용하여 두 삼각형이 합동인지 판별할 수 있다.",
+    "prompt": "세 각의 크기가 각각 같은 두 삼각형은 언제나 합동인가? 예를 들어 설명하라.",
+    "reference_answer": "아니다. 예를 들어 한 변의 길이가 각각 2cm, 4cm인 정삼각형은 각이 모두 60°이지만 변의 길이가 다르므로 합동이 아니다.",
+    "source": "https://whatquiz.co.kr/curriculum/2022/middle/math/03-04/ (기존 학습지 예시 1, 3의 요약; 실제 평가에는 교사가 출처·사용 적절성 확인 후 등록)",
+    "max_score": 10
+  }
+]

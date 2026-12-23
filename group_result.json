@@ -1,0 +1,60 @@
+{
+  "lesson_id": "L1",
+  "groups": [
+    {
+      "code": "CONCEPT_ERROR",
+      "student_ids": [
+        "S002",
+        "S007"
+      ],
+      "count": 2
+    },
+    {
+      "code": "CONCLUSION_ERROR",
+      "student_ids": [
+        "S006"
+      ],
+      "count": 1
+    },
+    {
+      "code": "CORRESPONDENCE_ERROR",
+      "student_ids": [
+        "S003",
+        "S009"
+      ],
+      "count": 2
+    },
+    {
+      "code": "INCOMPLETE",
+      "student_ids": [
+        "S010"
+      ],
+      "count": 1
+    },
+    {
+      "code": "NO_OBSERVED_ERROR",
+      "student_ids": [
+        "S001",
+        "S008"
+      ],
+      "count": 2
+    },
+    {
+      "code": "REASONING_OMISSION",
+      "student_ids": [
+        "S004",
+        "S005"
+      ],
+      "count": 2
+    },
+    {
+      "code": "UNSUPPORTED_REASONING",
+      "student_ids": [
+        "S007"
+      ],
+      "count": 1
+    }
+  ],
+  "waiting_review": [],
+  "total_students": 10
+}

@@ -1,0 +1,1650 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AXeL AI integration preview",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/ai/rubric": {
+      "post": {
+        "summary": "Rubric Route",
+        "operationId": "rubric_route_ai_rubric_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rubric"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/recognize": {
+      "post": {
+        "summary": "Recognize Route",
+        "operationId": "recognize_route_ai_recognize_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecognitionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recognition"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/assess": {
+      "post": {
+        "summary": "Assess Route",
+        "operationId": "assess_route_ai_assess_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assessment"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/group": {
+      "post": {
+        "summary": "Group Route",
+        "operationId": "group_route_ai_group_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/feedback/student": {
+      "post": {
+        "summary": "Student Route",
+        "operationId": "student_route_ai_feedback_student_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentFeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feedback"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/feedback/group": {
+      "post": {
+        "summary": "Group Feedback Route",
+        "operationId": "group_feedback_route_ai_feedback_group_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupFeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feedback"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/views/lesson": {
+      "post": {
+        "summary": "Lesson View Route",
+        "operationId": "lesson_view_route_ai_views_lesson_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ViewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/views/student": {
+      "post": {
+        "summary": "Student View Route",
+        "operationId": "student_view_route_ai_views_student_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentViewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/recognize/pdf": {
+      "post": {
+        "summary": "Recognize Pdf Route",
+        "operationId": "recognize_pdf_route_ai_recognize_pdf_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentRecognitionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recognition"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssessRequest": {
+        "properties": {
+          "student_id": {
+            "type": "string",
+            "pattern": "^S[0-9]{3,6}$",
+            "title": "Student Id"
+          },
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "question": {
+            "$ref": "#/components/schemas/Question"
+          },
+          "rubric": {
+            "$ref": "#/components/schemas/Rubric"
+          },
+          "answer": {
+            "$ref": "#/components/schemas/Recognition"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "student_id",
+          "lesson_id",
+          "question",
+          "rubric",
+          "answer"
+        ],
+        "title": "AssessRequest"
+      },
+      "Assessment": {
+        "properties": {
+          "scores": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionScore"
+            },
+            "type": "array",
+            "title": "Scores"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorFinding"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "review_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Review Notes"
+          },
+          "student_id": {
+            "type": "string",
+            "pattern": "^S[0-9]{3,6}$",
+            "title": "Student Id"
+          },
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "answer_id": {
+            "type": "string",
+            "title": "Answer Id"
+          },
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "rubric_version": {
+            "type": "integer",
+            "title": "Rubric Version"
+          },
+          "total_score": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Score"
+          },
+          "max_score": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Max Score"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scores",
+          "errors",
+          "review_notes",
+          "student_id",
+          "lesson_id",
+          "answer_id",
+          "question_id",
+          "rubric_version",
+          "total_score",
+          "max_score"
+        ],
+        "title": "Assessment"
+      },
+      "Criterion": {
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "title": "Criterion Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "max_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Max Score"
+          },
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/Level"
+            },
+            "type": "array",
+            "title": "Levels"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "criterion_id",
+          "label",
+          "max_score",
+          "levels"
+        ],
+        "title": "Criterion"
+      },
+      "CriterionScore": {
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "title": "Criterion Id"
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "evidence": {
+            "type": "string",
+            "title": "Evidence"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "criterion_id",
+          "score",
+          "evidence",
+          "reason"
+        ],
+        "title": "CriterionScore"
+      },
+      "DocumentRecognitionRequest": {
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "title": "Answer Id"
+          },
+          "pdf_base64": {
+            "type": "string",
+            "maxLength": 10000000,
+            "minLength": 1,
+            "title": "Pdf Base64"
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page Number",
+            "default": 1
+          },
+          "synthetic_or_adult_demo": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic Or Adult Demo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "answer_id",
+          "pdf_base64",
+          "synthetic_or_adult_demo"
+        ],
+        "title": "DocumentRecognitionRequest"
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "CONCEPT_ERROR",
+          "CORRESPONDENCE_ERROR",
+          "UNSUPPORTED_REASONING",
+          "REASONING_OMISSION",
+          "CONCLUSION_ERROR",
+          "NOTATION_ERROR",
+          "INCOMPLETE",
+          "OFF_TASK"
+        ],
+        "title": "ErrorCode"
+      },
+      "ErrorFinding": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "evidence": {
+            "type": "string",
+            "title": "Evidence"
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Explanation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "evidence",
+          "explanation"
+        ],
+        "title": "ErrorFinding"
+      },
+      "ErrorShare": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "share_of_error_occurrences": {
+            "type": "number",
+            "title": "Share Of Error Occurrences"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "count",
+          "share_of_error_occurrences"
+        ],
+        "title": "ErrorShare"
+      },
+      "Feedback": {
+        "properties": {
+          "strengths": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Strengths"
+          },
+          "diagnosis": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Diagnosis"
+          },
+          "student_feedback": {
+            "type": "string",
+            "title": "Student Feedback"
+          },
+          "teacher_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Teacher Actions"
+          },
+          "history_usage": {
+            "type": "string",
+            "title": "History Usage"
+          },
+          "target_id": {
+            "type": "string",
+            "title": "Target Id"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "strengths",
+          "diagnosis",
+          "student_feedback",
+          "teacher_actions",
+          "history_usage",
+          "target_id"
+        ],
+        "title": "Feedback"
+      },
+      "Group": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "student_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Student Ids"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "student_ids",
+          "count"
+        ],
+        "title": "Group"
+      },
+      "GroupCard": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "student_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Student Ids"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "guidance": {
+            "type": "string",
+            "title": "Guidance"
+          },
+          "underlying_error_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Underlying Error Codes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "student_ids",
+          "count",
+          "guidance",
+          "underlying_error_codes"
+        ],
+        "title": "GroupCard"
+      },
+      "GroupFeedbackRequest": {
+        "properties": {
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "group_code": {
+            "type": "string",
+            "title": "Group Code"
+          },
+          "assessments": {
+            "items": {
+              "$ref": "#/components/schemas/Assessment"
+            },
+            "type": "array",
+            "title": "Assessments"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "group_code",
+          "assessments"
+        ],
+        "title": "GroupFeedbackRequest"
+      },
+      "GroupRequest": {
+        "properties": {
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "assessments": {
+            "items": {
+              "$ref": "#/components/schemas/Assessment"
+            },
+            "type": "array",
+            "title": "Assessments"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "assessments"
+        ],
+        "title": "GroupRequest"
+      },
+      "GroupResult": {
+        "properties": {
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/Group"
+            },
+            "type": "array",
+            "title": "Groups"
+          },
+          "waiting_review": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Waiting Review"
+          },
+          "total_students": {
+            "type": "integer",
+            "title": "Total Students"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "groups",
+          "waiting_review",
+          "total_students"
+        ],
+        "title": "GroupResult"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Lesson": {
+        "properties": {
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "title"
+        ],
+        "title": "Lesson"
+      },
+      "LessonView": {
+        "properties": {
+          "current_lesson_id": {
+            "type": "string",
+            "title": "Current Lesson Id"
+          },
+          "roster_count": {
+            "type": "integer",
+            "title": "Roster Count"
+          },
+          "mean_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Percent"
+          },
+          "mean_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Score"
+          },
+          "max_score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Score"
+          },
+          "confirmed_count": {
+            "type": "integer",
+            "title": "Confirmed Count"
+          },
+          "mastery_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mastery Percent"
+          },
+          "mastery_count": {
+            "type": "integer",
+            "title": "Mastery Count"
+          },
+          "mastery_cutoff": {
+            "type": "number",
+            "title": "Mastery Cutoff"
+          },
+          "missing_count": {
+            "type": "integer",
+            "title": "Missing Count"
+          },
+          "waiting_review_count": {
+            "type": "integer",
+            "title": "Waiting Review Count"
+          },
+          "feedback_pending_count": {
+            "type": "integer",
+            "title": "Feedback Pending Count"
+          },
+          "repeated_error_students": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Repeated Error Students"
+          },
+          "trend": {
+            "items": {
+              "$ref": "#/components/schemas/Trend"
+            },
+            "type": "array",
+            "title": "Trend"
+          },
+          "error_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorShare"
+            },
+            "type": "array",
+            "title": "Error Distribution"
+          },
+          "students": {
+            "items": {
+              "$ref": "#/components/schemas/Row"
+            },
+            "type": "array",
+            "title": "Students"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/GroupCard"
+            },
+            "type": "array",
+            "title": "Groups"
+          },
+          "transitions": {
+            "items": {
+              "$ref": "#/components/schemas/Transition"
+            },
+            "type": "array",
+            "title": "Transitions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "current_lesson_id",
+          "roster_count",
+          "mean_percent",
+          "mean_score",
+          "max_score",
+          "confirmed_count",
+          "mastery_percent",
+          "mastery_count",
+          "mastery_cutoff",
+          "missing_count",
+          "waiting_review_count",
+          "feedback_pending_count",
+          "repeated_error_students",
+          "trend",
+          "error_distribution",
+          "students",
+          "groups",
+          "transitions"
+        ],
+        "title": "LessonView"
+      },
+      "Level": {
+        "properties": {
+          "score": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Description"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "score",
+          "description"
+        ],
+        "title": "Level"
+      },
+      "Question": {
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "standard_code": {
+            "type": "string",
+            "title": "Standard Code"
+          },
+          "standard_text": {
+            "type": "string",
+            "title": "Standard Text"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Prompt"
+          },
+          "reference_answer": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Reference Answer"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source"
+          },
+          "max_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Max Score"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question_id",
+          "standard_code",
+          "standard_text",
+          "prompt",
+          "reference_answer",
+          "source",
+          "max_score"
+        ],
+        "title": "Question"
+      },
+      "Recognition": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "uncertain_segments": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Uncertain Segments"
+          },
+          "diagram_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Diagram Notes"
+          },
+          "answer_id": {
+            "type": "string",
+            "title": "Answer Id"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "uncertain_segments",
+          "diagram_notes",
+          "answer_id"
+        ],
+        "title": "Recognition"
+      },
+      "RecognitionRequest": {
+        "properties": {
+          "answer_id": {
+            "type": "string",
+            "title": "Answer Id"
+          },
+          "image_base64": {
+            "type": "string",
+            "maxLength": 10000000,
+            "minLength": 1,
+            "title": "Image Base64"
+          },
+          "mime_type": {
+            "type": "string",
+            "enum": [
+              "image/png",
+              "image/jpeg",
+              "image/webp"
+            ],
+            "title": "Mime Type"
+          },
+          "synthetic_or_adult_demo": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic Or Adult Demo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "answer_id",
+          "image_base64",
+          "mime_type",
+          "synthetic_or_adult_demo"
+        ],
+        "title": "RecognitionRequest"
+      },
+      "Row": {
+        "properties": {
+          "student_id": {
+            "type": "string",
+            "title": "Student Id"
+          },
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "answer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer Id"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "max_score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Score"
+          },
+          "score_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Percent"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "상",
+                  "중",
+                  "하"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "uploaded",
+              "review_required",
+              "confirmed"
+            ],
+            "title": "Status"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "primary_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Group"
+          },
+          "feedback_status": {
+            "type": "string",
+            "enum": [
+              "none",
+              "draft",
+              "approved",
+              "delivered"
+            ],
+            "title": "Feedback Status"
+          },
+          "rubric_details": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Rubric Details"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "student_id",
+          "lesson_id",
+          "answer_id",
+          "score",
+          "max_score",
+          "score_percent",
+          "level",
+          "status",
+          "errors",
+          "primary_group",
+          "feedback_status",
+          "rubric_details"
+        ],
+        "title": "Row"
+      },
+      "Rubric": {
+        "properties": {
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/Criterion"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Criteria"
+          },
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "criteria",
+          "question_id",
+          "version"
+        ],
+        "title": "Rubric"
+      },
+      "StudentFeedbackRequest": {
+        "properties": {
+          "current": {
+            "$ref": "#/components/schemas/Assessment"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/Assessment"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "History"
+          },
+          "teacher_note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Teacher Note",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "current"
+        ],
+        "title": "StudentFeedbackRequest"
+      },
+      "StudentView": {
+        "properties": {
+          "student_id": {
+            "type": "string",
+            "title": "Student Id"
+          },
+          "teacher_note": {
+            "type": "string",
+            "title": "Teacher Note"
+          },
+          "current": {
+            "$ref": "#/components/schemas/Row"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/Row"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "student_id",
+          "teacher_note",
+          "current",
+          "history"
+        ],
+        "title": "StudentView"
+      },
+      "StudentViewRequest": {
+        "properties": {
+          "roster": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Roster"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/Lesson"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Lessons"
+          },
+          "current_lesson_id": {
+            "type": "string",
+            "title": "Current Lesson Id"
+          },
+          "assessments": {
+            "items": {
+              "$ref": "#/components/schemas/Assessment"
+            },
+            "type": "array",
+            "title": "Assessments"
+          },
+          "uploaded_student_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Uploaded Student Ids"
+          },
+          "feedback_status": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "approved",
+                "delivered"
+              ]
+            },
+            "type": "object",
+            "title": "Feedback Status"
+          },
+          "mastery_cutoff": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Mastery Cutoff",
+            "default": 0.8
+          },
+          "student_id": {
+            "type": "string",
+            "title": "Student Id"
+          },
+          "teacher_note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Teacher Note",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "roster",
+          "lessons",
+          "current_lesson_id",
+          "assessments",
+          "student_id"
+        ],
+        "title": "StudentViewRequest"
+      },
+      "Transition": {
+        "properties": {
+          "from_lesson_id": {
+            "type": "string",
+            "title": "From Lesson Id"
+          },
+          "to_lesson_id": {
+            "type": "string",
+            "title": "To Lesson Id"
+          },
+          "from_group": {
+            "type": "string",
+            "title": "From Group"
+          },
+          "to_group": {
+            "type": "string",
+            "title": "To Group"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "from_lesson_id",
+          "to_lesson_id",
+          "from_group",
+          "to_group",
+          "count"
+        ],
+        "title": "Transition"
+      },
+      "Trend": {
+        "properties": {
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "mean_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Percent"
+          },
+          "assessed_count": {
+            "type": "integer",
+            "title": "Assessed Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "title",
+          "mean_percent",
+          "assessed_count"
+        ],
+        "title": "Trend"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ViewRequest": {
+        "properties": {
+          "roster": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Roster"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/Lesson"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Lessons"
+          },
+          "current_lesson_id": {
+            "type": "string",
+            "title": "Current Lesson Id"
+          },
+          "assessments": {
+            "items": {
+              "$ref": "#/components/schemas/Assessment"
+            },
+            "type": "array",
+            "title": "Assessments"
+          },
+          "uploaded_student_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Uploaded Student Ids"
+          },
+          "feedback_status": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "approved",
+                "delivered"
+              ]
+            },
+            "type": "object",
+            "title": "Feedback Status"
+          },
+          "mastery_cutoff": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Mastery Cutoff",
+            "default": 0.8
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "roster",
+          "lessons",
+          "current_lesson_id",
+          "assessments"
+        ],
+        "title": "ViewRequest"
+      }
+    }
+  }
+}

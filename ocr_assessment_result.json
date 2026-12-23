@@ -1,0 +1,41 @@
+{
+  "scores": [
+    {
+      "criterion_id": "C1",
+      "score": 2,
+      "evidence": "AB=DE, BC=EF\n∠B=∠E",
+      "reason": "주어진 세 쌍의 조건 중 AB=DE, BC=EF, ∠B=∠E에서 변과 각을 포함하여 두 쌍(두 변과 그 끼인각)을 정확히 제시하였으나 세 쌍 전체가 아니라 두 쌍의 조건만 제시되어 2점을 부여함."
+    },
+    {
+      "criterion_id": "C2",
+      "score": 3,
+      "evidence": "두변과 그 끼인각이\n각각 같으므로 SAS\n합동이다.",
+      "reason": "두 변과 그 끼인각이 각각 같다는 조건과 SAS 합동을 정확히 연결하여 설명하였다."
+    },
+    {
+      "criterion_id": "C3",
+      "score": 2,
+      "evidence": "△ABC≡△DEF",
+      "reason": "합동 여부를 정확히 판단하고 대응 순서에 맞게 기호로 올바르게 표현하였다."
+    },
+    {
+      "criterion_id": "C4",
+      "score": 2,
+      "evidence": "AB=DE, BC=EF\n∠B=∠E\n두변과 그 끼인각이\n각각 같으므로 SAS\n합동이다.\n△ABC≡△DEF",
+      "reason": "풀이 과정의 서술과 기호 사용이 명확하여 수학적 의미가 잘 전달된다."
+    }
+  ],
+  "errors": [],
+  "review_notes": [
+    "학생은 주어진 조건 중 변 두 쌍과 끼인각 한 쌍의 동등한 관계를 올바르게 인식하고 서술하였다.",
+    "합동 조건인 SAS와 대응기호 △ABC≡△DEF를 모두 정확히 작성하였다."
+  ],
+  "student_id": "S001",
+  "lesson_id": "L1",
+  "answer_id": "OCR_TEST_001",
+  "question_id": "Q01",
+  "rubric_version": 1,
+  "total_score": 9,
+  "max_score": 10,
+  "approved": false
+}

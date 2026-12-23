@@ -1,0 +1,1288 @@
+{
+  "roster": [
+    "S001",
+    "S002",
+    "S003",
+    "S004",
+    "S005",
+    "S006",
+    "S007",
+    "S008",
+    "S009",
+    "S010",
+    "S011",
+    "S012",
+    "S013",
+    "S014",
+    "S015"
+  ],
+  "lessons": [
+    {
+      "lesson_id": "L1",
+      "title": "합동 조건 판별"
+    },
+    {
+      "lesson_id": "L2",
+      "title": "합동 조건의 의미"
+    }
+  ],
+  "current_lesson_id": "L2",
+  "assessments": [
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [],
+      "review_notes": [],
+      "student_id": "S001",
+      "lesson_id": "L1",
+      "answer_id": "A1-01",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 10,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "CONCEPT_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S002",
+      "lesson_id": "L1",
+      "answer_id": "A1-02",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 7,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "CORRESPONDENCE_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        },
+        {
+          "code": "REASONING_OMISSION",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S003",
+      "lesson_id": "L1",
+      "answer_id": "A1-03",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 7,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "REASONING_OMISSION",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S004",
+      "lesson_id": "L1",
+      "answer_id": "A1-04",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 4,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "CONCEPT_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S005",
+      "lesson_id": "L1",
+      "answer_id": "A1-05",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 5,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "CONCLUSION_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S006",
+      "lesson_id": "L1",
+      "answer_id": "A1-06",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 8,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "UNSUPPORTED_REASONING",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        },
+        {
+          "code": "CONCEPT_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S007",
+      "lesson_id": "L1",
+      "answer_id": "A1-07",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 7,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [],
+      "review_notes": [],
+      "student_id": "S008",
+      "lesson_id": "L1",
+      "answer_id": "A1-08",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 10,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "CORRESPONDENCE_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        },
+        {
+          "code": "CONCEPT_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S009",
+      "lesson_id": "L1",
+      "answer_id": "A1-09",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 5,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S010",
+      "lesson_id": "L1",
+      "answer_id": "A1-10",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 0,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "REASONING_OMISSION",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S011",
+      "lesson_id": "L1",
+      "answer_id": "A1-11",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 9,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "OFF_TASK",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S012",
+      "lesson_id": "L1",
+      "answer_id": "A1-12",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 2,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "NOTATION_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S013",
+      "lesson_id": "L1",
+      "answer_id": "A1-13",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 10,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S014",
+      "lesson_id": "L1",
+      "answer_id": "A1-14",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 5,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [],
+      "review_notes": [],
+      "student_id": "S015",
+      "lesson_id": "L1",
+      "answer_id": "A1-15",
+      "question_id": "Q01",
+      "rubric_version": 1,
+      "total_score": 10,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 4,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [],
+      "review_notes": [],
+      "student_id": "S001",
+      "lesson_id": "L2",
+      "answer_id": "A2-01",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 10,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "CONCEPT_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S002",
+      "lesson_id": "L2",
+      "answer_id": "A2-02",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 2,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "REASONING_OMISSION",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S003",
+      "lesson_id": "L2",
+      "answer_id": "A2-03",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 6,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "REASONING_OMISSION",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S004",
+      "lesson_id": "L2",
+      "answer_id": "A2-04",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 4,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "CONCEPT_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S005",
+      "lesson_id": "L2",
+      "answer_id": "A2-05",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 2,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [],
+      "review_notes": [],
+      "student_id": "S006",
+      "lesson_id": "L2",
+      "answer_id": "A2-06",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 9,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [],
+      "review_notes": [],
+      "student_id": "S007",
+      "lesson_id": "L2",
+      "answer_id": "A2-07",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 9,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 4,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [],
+      "review_notes": [],
+      "student_id": "S008",
+      "lesson_id": "L2",
+      "answer_id": "A2-08",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 10,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "CONCEPT_ERROR",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        },
+        {
+          "code": "UNSUPPORTED_REASONING",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S009",
+      "lesson_id": "L2",
+      "answer_id": "A2-09",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 3,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S010",
+      "lesson_id": "L2",
+      "answer_id": "A2-10",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 0,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "REASONING_OMISSION",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S011",
+      "lesson_id": "L2",
+      "answer_id": "A2-11",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 8,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "OFF_TASK",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S012",
+      "lesson_id": "L2",
+      "answer_id": "A2-12",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 2,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 3,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 4,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [],
+      "review_notes": [],
+      "student_id": "S013",
+      "lesson_id": "L2",
+      "answer_id": "A2-13",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 10,
+      "max_score": 10,
+      "approved": true
+    },
+    {
+      "scores": [
+        {
+          "criterion_id": "C1",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C2",
+          "score": 0,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C3",
+          "score": 1,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        },
+        {
+          "criterion_id": "C4",
+          "score": 2,
+          "evidence": "",
+          "reason": "가상 라벨 예시; 교사 검증 아님"
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE",
+          "evidence": "",
+          "explanation": "가상 라벨 예시"
+        }
+      ],
+      "review_notes": [],
+      "student_id": "S014",
+      "lesson_id": "L2",
+      "answer_id": "A2-14",
+      "question_id": "Q02",
+      "rubric_version": 1,
+      "total_score": 4,
+      "max_score": 10,
+      "approved": false
+    }
+  ],
+  "uploaded_student_ids": [],
+  "feedback_status": {
+    "S001": "delivered",
+    "S002": "draft"
+  },
+  "mastery_cutoff": 0.8,
+  "student_id": "S002",
+  "teacher_note": ""
+}

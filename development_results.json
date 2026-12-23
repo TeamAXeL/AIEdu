@@ -1,0 +1,1090 @@
+{
+  "warning": "Synthetic, provisional labels; approval is fixture simulation only. Not teacher evaluation.",
+  "provider": "gemini",
+  "requested": 20,
+  "successful": 18,
+  "mae": 0.9444444444444444,
+  "exact_match": 0.4444444444444444,
+  "macro_f1_observed_labels": 0.8138888888888889,
+  "label_stats": {
+    "CONCEPT_ERROR": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "f1": 0.8
+    },
+    "CONCLUSION_ERROR": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "f1": 0.6666666666666666
+    },
+    "CORRESPONDENCE_ERROR": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "INCOMPLETE": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "NOTATION_ERROR": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null
+    },
+    "OFF_TASK": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null
+    },
+    "REASONING_OMISSION": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 1,
+      "f1": 0.75
+    },
+    "UNSUPPORTED_REASONING": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "f1": 0.6666666666666666
+    }
+  },
+  "rows": [
+    {
+      "answer_id": "A1-01",
+      "expected_total": 10,
+      "predicted_total": 10,
+      "expected_errors": [],
+      "predicted_errors": [],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 3,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E.",
+            "reason": "두 변과 그 사이의 각에 해당하는 세 쌍의 조건이 모두 정확하게 제시되었습니다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 3,
+            "evidence": "두 변과 끼인각이 같으므로 SAS 합동이다.",
+            "reason": "두 변과 그 끼인각이 같음을 SAS 합동 조건으로 정확하게 연결하여 설명하였습니다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 2,
+            "evidence": "△ABC≡△DEF.",
+            "reason": "합동임을 정확히 판단하였고 대응 순서에 맞게 기호로 올바르게 나타내었습니다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E. 두 변과 끼인각이 같으므로 SAS 합동이다. △ABC≡△DEF.",
+            "reason": "수학적 서술과 기호 사용이 매우 명확하며 풀이의 전달력이 우수합니다."
+          }
+        ],
+        "errors": [],
+        "review_notes": [
+          "학생의 답변이 모범 답안의 핵심 요소를 모두 정확하게 포함하고 있습니다.",
+          "조건 제시, 합동 조건 적용, 대응 순서에 따른 결론 도출 및 서술 방식 모두 완벽합니다."
+        ],
+        "student_id": "S001",
+        "lesson_id": "L1",
+        "answer_id": "A1-01",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 10,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 13.22135080001317
+    },
+    {
+      "answer_id": "A1-02",
+      "expected_total": 7,
+      "predicted_total": 7,
+      "expected_errors": [
+        "CONCEPT_ERROR"
+      ],
+      "predicted_errors": [
+        "CONCEPT_ERROR"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 3,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E.",
+            "reason": "주어진 두 쌍의 변과 한 쌍의 각 조건을 모두 정확하게 서술하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 0,
+            "evidence": "SSS 합동이다.",
+            "reason": "두 변과 끼인각 조건이 주어졌음에도 SSS 합동으로 잘못 판단하여 개념 오류가 있다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 2,
+            "evidence": "△ABC≡△DEF.",
+            "reason": "합동 판별 결론과 대응 순서가 모두 정확하게 표현되었다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E. SSS 합동이다. △ABC≡△DEF.",
+            "reason": "수학적 기호와 서술이 명확하며 전달력이 충분하다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "CONCEPT_ERROR",
+            "evidence": "SSS 합동이다.",
+            "explanation": "두 변과 끼인각(SAS) 조건임에도 SSS 합동으로 잘못 적용하였다."
+          }
+        ],
+        "review_notes": [
+          "학생이 조건은 바르게 나열하였으나 합동 조건 명칭을 잘못 선택하여 개념 오류가 발생함.",
+          "결론 자체는 대응 순서에 맞게 바르게 도출됨."
+        ],
+        "student_id": "S002",
+        "lesson_id": "L1",
+        "answer_id": "A1-02",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 7,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 8.138166700024158
+    },
+    {
+      "answer_id": "A1-03",
+      "expected_total": 7,
+      "predicted_total": 9,
+      "expected_errors": [
+        "CORRESPONDENCE_ERROR",
+        "REASONING_OMISSION"
+      ],
+      "predicted_errors": [
+        "CORRESPONDENCE_ERROR"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 3,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E.",
+            "reason": "주어진 세 가지 조건(두 변과 한 각)을 정확하게 모두 나열하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 3,
+            "evidence": "SAS",
+            "reason": "두 변과 그 끼인각이 같음을 SAS 조건으로 정확하게 연결하였다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 1,
+            "evidence": "△ABC≡△DFE.",
+            "reason": "합동임은 맞게 판단하였으나, 대응 순서가 잘못(△DFE) 기재되었다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E. SAS. △ABC≡△DFE.",
+            "reason": "서술과 기호의 의미가 명확하게 전달된다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "CORRESPONDENCE_ERROR",
+            "evidence": "△ABC≡△DFE.",
+            "explanation": "꼭짓점의 대응 순서가 바르게 매칭되지 않고 DFE로 잘못 표기되었다."
+          }
+        ],
+        "review_notes": [
+          "C1은 조건 세 쌍이 정확히 제시되어 만점 부여",
+          "C2는 SAS 합동 조건이 명확하여 만점 부여",
+          "C3은 합동 기호에서 꼭짓점 대응 순서 오류로 인해 감점함"
+        ],
+        "student_id": "S003",
+        "lesson_id": "L1",
+        "answer_id": "A1-03",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 9,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 11.499822799989488
+    },
+    {
+      "answer_id": "A1-04",
+      "expected_total": 4,
+      "predicted_total": 3,
+      "expected_errors": [
+        "REASONING_OMISSION"
+      ],
+      "predicted_errors": [
+        "REASONING_OMISSION"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 0,
+            "evidence": "",
+            "reason": "주어진 대응 조건을 전혀 서술하지 않았습니다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 1,
+            "evidence": "SAS 합동",
+            "reason": "SAS 합동이라고 언급하였으나 두 변과 끼인각에 대한 설명이나 연결이 누락되었습니다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 1,
+            "evidence": "SAS 합동이다.",
+            "reason": "합동 판단은 정확히 하였으나 두 삼각형의 대응 순서(기호 등)가 누락되었습니다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "SAS 합동이다.",
+            "reason": "결론만 간단히 제시되어 있어 설명이 다소 모호하지만 의미는 파악할 수 있습니다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "REASONING_OMISSION",
+            "evidence": "SAS 합동이다.",
+            "explanation": "주어진 대응 조건과 합동 조건에 이르게 된 구체적인 근거 및 대응 순서가 누락되었습니다."
+          }
+        ],
+        "review_notes": [
+          "학생의 답안이 매우 간결하여 C1, C2, C3의 세부 근거와 대응 순서가 생략됨.",
+          "SAS 합동이라는 결론 자체는 맞으므로 C2와 C3에서 부분 점수를 부여함."
+        ],
+        "student_id": "S004",
+        "lesson_id": "L1",
+        "answer_id": "A1-04",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 3,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 16.091958999983035
+    },
+    {
+      "answer_id": "A1-05",
+      "expected_total": 5,
+      "predicted_total": 3,
+      "expected_errors": [
+        "CONCEPT_ERROR"
+      ],
+      "predicted_errors": [
+        "REASONING_OMISSION"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF",
+            "reason": "주어진 세 조건 중 AB=DE와 BC=EF 두 쌍의 조건만 언급하였고 각에 대한 조건은 누락되었다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 0,
+            "evidence": "두 변이 같아서 합동이다.",
+            "reason": "정확한 합동 조건(SAS)과 끼인각에 대한 언급이 없이 단순히 두 변이 같다고만 하여 합동 근거가 부족하다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 0,
+            "evidence": "합동이다.",
+            "reason": "합동 여부는 언급하였으나 대응 순서나 기호 표현이 완전히 누락되었다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "AB=DE, BC=EF. 두 변이 같아서 합동이다.",
+            "reason": "일부 표현이 모호하고 필수 근거가 빠져 있으나 전체적인 의미는 파악할 수 있다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "REASONING_OMISSION",
+            "evidence": "두 변이 같아서 합동이다.",
+            "explanation": "합동 판별을 위한 필수 조건인 끼인각과 구체적인 합동 조건 이름(SAS) 및 대응 관계 서술이 누락되었다."
+          }
+        ],
+        "review_notes": [
+          "학생 답안은 두 쌍의 변 조건만을 언급하고 각의 조건 및 SAS 합동 조건을 누락하여 C2에서 0점을 부여함.",
+          "대응 기호나 순서가 전혀 제시되지 않아 C3에서 0점 처리함."
+        ],
+        "student_id": "S005",
+        "lesson_id": "L1",
+        "answer_id": "A1-05",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 3,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 13.308686100004707
+    },
+    {
+      "answer_id": "A1-06",
+      "expected_total": 8,
+      "predicted_total": 8,
+      "expected_errors": [
+        "CONCLUSION_ERROR"
+      ],
+      "predicted_errors": [
+        "CONCLUSION_ERROR"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 3,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E.",
+            "reason": "주어진 세 가지 조건인 두 쌍의 변과 한 쌍의 각을 모두 정확하게 제시하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 3,
+            "evidence": "두 변과 끼인각이 같으므로 SAS",
+            "reason": "두 변과 그 끼인각이 같음을 SAS 합동 조건으로 정확히 연결하여 설명하였다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 0,
+            "evidence": "합동이 아니다.",
+            "reason": "SAS 합동 조건을 올바르게 도출하고도 최종적으로 합동이 아니라고 잘못 판단하였다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E. 두 변과 끼인각이 같으므로 SAS이지만 합동이 아니다.",
+            "reason": "수학적 서술과 기호의 사용이 명확하여 의미 파악에 문제가 없다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "CONCLUSION_ERROR",
+            "evidence": "합동이 아니다.",
+            "explanation": "SAS 합동 조건을 올바르게 찾았음에도 불구하고 두 삼각형이 합동이 아니라고 결론을 잘못 내렸다."
+          }
+        ],
+        "review_notes": [
+          "학생은 조건 제시와 SAS 합동 조건 판정까지는 정확히 수행했으나, 마지막 결론에서 모순되는 판단을 내림."
+        ],
+        "student_id": "S006",
+        "lesson_id": "L1",
+        "answer_id": "A1-06",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 8,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 16.58980720001273
+    },
+    {
+      "answer_id": "A1-07",
+      "expected_total": 7,
+      "predicted_total": 7,
+      "expected_errors": [
+        "UNSUPPORTED_REASONING",
+        "CONCEPT_ERROR"
+      ],
+      "predicted_errors": [
+        "CONCEPT_ERROR",
+        "UNSUPPORTED_REASONING"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 3,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E.",
+            "reason": "주어진 세 쌍의 대응 조건이 모두 정확히 제시되었다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 0,
+            "evidence": "AC=DF도 주어졌으므로 SSS 합동.",
+            "reason": "주어지지 않은 조건(AC=DF)을 임의로 가정하여 잘못된 SSS 합동 조건을 도출하였으므로 개념 오류와 지원되지 않는 추론이 발생했다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 2,
+            "evidence": "△ABC≡△DEF.",
+            "reason": "합동 판단과 대응 순서가 정확히 서술되었다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E. AC=DF도 주어졌으므로 SSS 합동. △ABC≡△DEF.",
+            "reason": "서술과 기호의 의미 자체는 명확하게 전달되었다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "CONCEPT_ERROR",
+            "evidence": "AC=DF도 주어졌으므로 SSS 합동.",
+            "explanation": "문제에서 주어지지 않은 변 AC와 DF의 길이를 가정하여 잘못된 합동 조건을 적용하였다."
+          },
+          {
+            "code": "UNSUPPORTED_REASONING",
+            "evidence": "AC=DF도 주어졌으므로 SSS 합동.",
+            "explanation": "문제 조건에 없는 내용을 사실로 가정하여 논리를 전개했다."
+          }
+        ],
+        "review_notes": [
+          "학생은 제시된 조건 외에 임의의 조건을 추가하여 SSS 합동으로 오인하는 개념 오류를 범했으나, 대응 조건 나열과 최종 합동 기호 표현 자체는 명확함."
+        ],
+        "student_id": "S007",
+        "lesson_id": "L1",
+        "answer_id": "A1-07",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 7,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 3.153110899962485
+    },
+    {
+      "answer_id": "A1-08",
+      "expected_total": 10,
+      "predicted_total": 10,
+      "expected_errors": [],
+      "predicted_errors": [],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 3,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E.",
+            "reason": "주어진 세 쌍의 대응 조건(두 변과 한 각)을 모두 정확하게 제시하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 3,
+            "evidence": "두 변과 사이각이 같다.",
+            "reason": "두 변과 그 끼인각이 같음을 올바르게 언급하고 SAS 합동으로 정확히 연결하였다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 2,
+            "evidence": "A-D, B-E, C-F 순서로 합동.",
+            "reason": "합동 판별이 정확하고 대응 순서도 올바르게 설명하였다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E. 두 변과 사이각이 같다. 그래서 A-D, B-E, C-F 순서로 합동.",
+            "reason": "서술과 기호의 의미가 모두 명확하여 풀이의 전달이 우수하다."
+          }
+        ],
+        "errors": [],
+        "review_notes": [
+          "학생의 답안은 모든 루브릭 기준을 완벽히 충족하므로 오류가 발견되지 않았습니다."
+        ],
+        "student_id": "S008",
+        "lesson_id": "L1",
+        "answer_id": "A1-08",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 10,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 11.671605899988208
+    },
+    {
+      "answer_id": "A1-09",
+      "expected_total": 5,
+      "predicted_total": 4,
+      "expected_errors": [
+        "CORRESPONDENCE_ERROR",
+        "CONCEPT_ERROR"
+      ],
+      "predicted_errors": [
+        "CORRESPONDENCE_ERROR"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF, ∠A=∠D",
+            "reason": "AB=DE와 BC=EF 두 쌍은 정확히 제시되었으나 ∠A=∠D는 주어진 조건(∠B=∠E)과 다릅니다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 1,
+            "evidence": "SAS 합동이다",
+            "reason": "SAS 합동을 언급하였으나 각 조건의 연결이나 끼인각에 대한 구체적인 설명이 부족합니다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 0,
+            "evidence": "SAS 합동이다",
+            "reason": "합동 여부는 언급하였으나 삼각형의 기호를 이용한 대응 순서나 명확한 대응 결론이 누락되었습니다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "AB=DE, BC=EF, ∠A=∠D. SAS 합동이다.",
+            "reason": "풀이의 흐름은 파악할 수 있으나 각의 조건에 오류가 있고 대응 결론이 미비하여 표현이 모호합니다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "CORRESPONDENCE_ERROR",
+            "evidence": "∠A=∠D",
+            "explanation": "주어진 조건인 ∠B=∠E 대신 ∠A=∠D를 사용하여 대응 각을 잘못 제시했습니다."
+          }
+        ],
+        "review_notes": [
+          "학생은 주어진 조건 중 변의 조건은 맞추었으나 각의 조건에서 오류를 범했습니다.",
+          "대응 기호를 이용한 최종 결론이 빠져 있어 C3 항목에서 점수를 부여할 수 없습니다."
+        ],
+        "student_id": "S009",
+        "lesson_id": "L1",
+        "answer_id": "A1-09",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 4,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 5.4463085000170395
+    },
+    {
+      "answer_id": "A1-10",
+      "expected_total": 0,
+      "predicted_total": 0,
+      "expected_errors": [
+        "INCOMPLETE"
+      ],
+      "predicted_errors": [
+        "INCOMPLETE"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 0,
+            "evidence": "",
+            "reason": "학생의 답변이 공란이므로 주어진 대응 조건을 확인할 수 없습니다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 0,
+            "evidence": "",
+            "reason": "학생의 답변이 공란이므로 합동 조건과 근거를 확인할 수 없습니다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 0,
+            "evidence": "",
+            "reason": "학생의 답변이 공란이므로 합동 여부와 대응 결론을 확인할 수 없습니다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 0,
+            "evidence": "",
+            "reason": "학생의 답변이 공란이므로 판독 가능한 수학적 설명이 없습니다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "INCOMPLETE",
+            "evidence": "",
+            "explanation": "답변이 제출되지 않고 공란으로 남아 있습니다."
+          }
+        ],
+        "review_notes": [
+          "학생이 답안을 작성하지 않아 모든 채점 기준에서 0점 처리하였습니다.",
+          "미응답 상태이므로 INCOMPLETE 오류 코드를 부여하였습니다."
+        ],
+        "student_id": "S010",
+        "lesson_id": "L1",
+        "answer_id": "A1-10",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 0,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 8.396669399982784
+    },
+    {
+      "answer_id": "A2-01",
+      "failure": "Evidence not an exact substring of approved answer",
+      "seconds": 27.861030099971686
+    },
+    {
+      "answer_id": "A2-02",
+      "expected_total": 2,
+      "predicted_total": 1,
+      "expected_errors": [
+        "CONCEPT_ERROR"
+      ],
+      "predicted_errors": [
+        "CONCEPT_ERROR",
+        "CONCLUSION_ERROR"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 0,
+            "evidence": "그렇다.",
+            "reason": "세 각의 크기가 각각 같은 두 삼각형은 항상 합동이라고 잘못 판단하였습니다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 0,
+            "evidence": "그렇다. AAA 합동 조건이다.",
+            "reason": "각과 변의 관계에 대한 올바른 설명이 없고 삼각형의 합동 조건이 아님을 인지하지 못했습니다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 0,
+            "evidence": "AAA 합동 조건이다.",
+            "reason": "반례를 제시하지 않고 존재하지 않는 합동 조건을 언급했습니다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "그렇다. AAA 합동 조건이다.",
+            "reason": "주어진 답변에 설명이 부족하여 의미가 다소 모호합니다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "CONCEPT_ERROR",
+            "evidence": "AAA 합동 조건이다.",
+            "explanation": "삼각형의 합동 조건에 포함되지 않는 AAA를 합동 조건으로 잘못 알고 있습니다."
+          },
+          {
+            "code": "CONCLUSION_ERROR",
+            "evidence": "그렇다.",
+            "explanation": "세 각의 크기가 각각 같은 두 삼각형이 항상 합동이라는 잘못된 결론을 내렸습니다."
+          }
+        ],
+        "review_notes": [
+          "학생은 세 각의 크기가 같은 삼각형이 합동이라는 오개념을 가지고 있으며 존재하지 않는 AAA 합동 조건을 언급함."
+        ],
+        "student_id": "S002",
+        "lesson_id": "L2",
+        "answer_id": "A2-02",
+        "question_id": "Q02",
+        "rubric_version": 1,
+        "total_score": 1,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 15.12246410001535
+    },
+    {
+      "answer_id": "A2-03",
+      "expected_total": 6,
+      "predicted_total": 5,
+      "expected_errors": [
+        "REASONING_OMISSION"
+      ],
+      "predicted_errors": [
+        "REASONING_OMISSION"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 1,
+            "evidence": "아니다.",
+            "reason": "세 각의 크기가 같은 두 삼각형이 항상 합동은 아니라고 정확히 판단하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 2,
+            "evidence": "각은 같아도 길이는 달라질 수 있다.",
+            "reason": "각이 같더라도 크기나 변의 길이가 다를 수 있음을 설명하였으나 구체적인 대응 변 길이의 차이까지 연결하지는 못했다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 1,
+            "evidence": "각은 같아도 길이는 달라질 수 있다.",
+            "reason": "크기가 다른 삼각형의 가능성을 막연히 언급하였으나 구체적인 반례를 제시하지는 않았다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "아니다. 각은 같아도 길이는 달라질 수 있다.",
+            "reason": "핵심 주장은 전달되나 구체적 예시나 반례가 없어 설명이 다소 모호하다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "REASONING_OMISSION",
+            "evidence": "각은 같아도 길이는 달라질 수 있다.",
+            "explanation": "문항에서 요구한 구체적인 예시나 반례가 누락되어 설명이 충분하지 않다."
+          }
+        ],
+        "review_notes": [
+          "학생의 답변은 합동 조건에 대한 올바른 판단을 담고 있으나 구체적인 반례 제시가 부족하여 감점함."
+        ],
+        "student_id": "S003",
+        "lesson_id": "L2",
+        "answer_id": "A2-03",
+        "question_id": "Q02",
+        "rubric_version": 1,
+        "total_score": 5,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 16.65457479999168
+    },
+    {
+      "answer_id": "A2-04",
+      "expected_total": 4,
+      "predicted_total": 4,
+      "expected_errors": [
+        "REASONING_OMISSION"
+      ],
+      "predicted_errors": [
+        "REASONING_OMISSION"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 1,
+            "evidence": "아니다.",
+            "reason": "세 각의 크기가 같은 두 삼각형이 항상 합동은 아니라고 올바르게 판단하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 1,
+            "evidence": "큰 삼각형과 작은 삼각형.",
+            "reason": "크기가 다른 삼각형의 존재를 언급하였으나, 각과 변의 관계에 대한 구체적인 설명이 부족하다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 1,
+            "evidence": "큰 삼각형과 작은 삼각형.",
+            "reason": "크기가 다른 삼각형을 막연히 언급하여 반례로서의 구체적인 수치나 조건이 명시되지 않았다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "큰 삼각형과 작은 삼각형.",
+            "reason": "결론은 제시하였으나 이유와 반례의 설명이 부족하여 일부 모호하다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "REASONING_OMISSION",
+            "evidence": "큰 삼각형과 작은 삼각형.",
+            "explanation": "각이 같아도 변의 길이가 다를 수 있다는 구체적인 근거와 반례의 수치적 설명이 누락되어 있다."
+          }
+        ],
+        "review_notes": [
+          "학생은 합동이 아니라는 결론을 맞혔으나, 반례와 설명이 매우 간략하여 근거가 충분히 드러나지 않음."
+        ],
+        "student_id": "S004",
+        "lesson_id": "L2",
+        "answer_id": "A2-04",
+        "question_id": "Q02",
+        "rubric_version": 1,
+        "total_score": 4,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 10.030435300024692
+    },
+    {
+      "answer_id": "A2-05",
+      "failure": "HTTP 503: service temporarily unavailable",
+      "seconds": 12.456445399962831
+    },
+    {
+      "answer_id": "A2-06",
+      "expected_total": 9,
+      "predicted_total": 5,
+      "expected_errors": [],
+      "predicted_errors": [],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 1,
+            "evidence": "아니다.",
+            "reason": "세 각의 크기가 같은 두 삼각형이 항상 합동은 아니라고 정확히 판단하였습니다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 2,
+            "evidence": "한 삼각형을 두 배로 확대하면 각은 그대로이고 변은 두 배다.",
+            "reason": "각은 그대로 유지되면서 크기(변의 길이)가 다를 수 있음을 설명하였으나, 삼각형 간의 대응 변 길이 차이와의 직접적인 연결 설명이 다소 부족합니다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 1,
+            "evidence": "한 삼각형을 두 배로 확대하면 각은 그대로이고 변은 두 배다.",
+            "reason": "크기가 다른 삼각형(확대된 삼각형)을 언급하였으나, 구체적인 수치나 명확한 반례 삼각형의 제시가 미흡합니다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "한 삼각형을 두 배로 확대하면 각은 그대로이고 변은 두 배다. 합동은 아니다.",
+            "reason": "전체적인 맥락은 이해할 수 있으나 반례의 구체성이 떨어져 설명에 일부 모호함이 있습니다."
+          }
+        ],
+        "errors": [],
+        "review_notes": [
+          "학생은 각이 같고 크기만 확대된 도형의 성질을 통해 AAA 조건이 합동 조건이 아님을 직관적으로 이해하고 있습니다.",
+          "정답의 예시와 표현은 다르지만 개념적으로 타당한 추론을 하였으므로 부분 점수를 부여했습니다."
+        ],
+        "student_id": "S006",
+        "lesson_id": "L2",
+        "answer_id": "A2-06",
+        "question_id": "Q02",
+        "rubric_version": 1,
+        "total_score": 5,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 10.438285999989603
+    },
+    {
+      "answer_id": "A2-07",
+      "expected_total": 9,
+      "predicted_total": 7,
+      "expected_errors": [],
+      "predicted_errors": [],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 1,
+            "evidence": "아니다.",
+            "reason": "세 각이 모두 같아도 항상 합동은 아니라고 올바르게 판단하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 2,
+            "evidence": "각은 같아도 변의 길이가 서로 다를 수 있다.",
+            "reason": "각이 같더라도 크기(변의 길이)가 다를 수 있음을 설명하였으나 구체적인 치수를 연결하여 설명하지는 않았다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 2,
+            "evidence": "정삼각형 두 개의 각각 60도 각은 같아도 변의 길이가 서로 다를 수 있다.",
+            "reason": "정삼각형이라는 반례를 들었으나 구체적인 변의 길이를 제시하지 않아 비교가 다소 불명확하다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "아니다. 정삼각형 두 개의 각각 60도 각은 같아도 변의 길이가 서로 다를 수 있다.",
+            "reason": "풀이의 의미가 명확하게 전달된다."
+          }
+        ],
+        "errors": [],
+        "review_notes": [
+          "학생의 답변이 세 각이 같은 두 삼각형이 합동이 아님을 정삼각형의 성질을 통해 잘 설명하고 있음."
+        ],
+        "student_id": "S007",
+        "lesson_id": "L2",
+        "answer_id": "A2-07",
+        "question_id": "Q02",
+        "rubric_version": 1,
+        "total_score": 7,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 19.954045699967537
+    },
+    {
+      "answer_id": "A2-08",
+      "expected_total": 10,
+      "predicted_total": 8,
+      "expected_errors": [],
+      "predicted_errors": [],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 1,
+            "evidence": "아니다.",
+            "reason": "항상 합동이 아니라고 올바르게 판단함."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 2,
+            "evidence": "둘 다 세 각이 60도이고 크기가 다르다.",
+            "reason": "각이 같아도 크기(변의 길이)가 다를 수 있음을 설명하였으나 대응 변 길이라는 표현이 직접적으로 연결되지는 않음."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 3,
+            "evidence": "한 변이 3cm인 정삼각형과 5cm인 정삼각형.",
+            "reason": "같은 각(세 각이 60도)과 다른 변 길이를 갖는 명확한 반례를 제시함."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "아니다. 한 변이 3cm인 정삼각형과 5cm인 정삼각형. 둘 다 세 각이 60도이고 크기가 다르다.",
+            "reason": "설명의 의미가 명확하게 전달됨."
+          }
+        ],
+        "errors": [],
+        "review_notes": [
+          "학생은 정삼각형의 성질을 이용하여 AAA 조건으로는 합동이 되지 않음을 올바른 반례와 함께 잘 설명하였습니다."
+        ],
+        "student_id": "S008",
+        "lesson_id": "L2",
+        "answer_id": "A2-08",
+        "question_id": "Q02",
+        "rubric_version": 1,
+        "total_score": 8,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 14.64189729996724
+    },
+    {
+      "answer_id": "A2-09",
+      "expected_total": 3,
+      "predicted_total": 2,
+      "expected_errors": [
+        "CONCEPT_ERROR",
+        "UNSUPPORTED_REASONING"
+      ],
+      "predicted_errors": [
+        "CONCEPT_ERROR"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 1,
+            "evidence": "아니다.",
+            "reason": "세 각의 크기가 같은 두 삼각형이 언제나 합동인 것은 아니라고 올바르게 판단함."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 0,
+            "evidence": "각 60도인 삼각형과 각 90도인 삼각형.",
+            "reason": "세 각의 크기가 같은 두 삼각형에 대한 반례를 제시해야 하나, 각이 서로 다른 두 삼각형을 비교하여 각과 변의 관계를 설명하지 못함."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 0,
+            "evidence": "각 60도인 삼각형과 각 90도인 삼각형.",
+            "reason": "세 각이 모두 같은 두 삼각형의 반례가 아니라 각의 크기가 다른 삼각형들을 제시하여 무효한 반례임."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "각 60도인 삼각형과 각 90도인 삼각형.",
+            "reason": "결론은 맞으나 반례의 구성이 잘못되어 설명이 일부 모호함."
+          }
+        ],
+        "errors": [
+          {
+            "code": "CONCEPT_ERROR",
+            "evidence": "각 60도인 삼각형과 각 90도인 삼각형.",
+            "explanation": "세 각의 크기가 같은 삼각형의 반례로 각이 다른 삼각형들을 들어 삼각형의 합동 조건(AAA는 합동 조건이 아님)에 대한 이해가 부족함."
+          }
+        ],
+        "review_notes": [
+          "학생이 합동이 아니라는 올바른 결론(C1=1)을 내렸으나, 세 각의 크기가 같은 삼각형에 대한 올바른 반례를 들지 못해 C2와 C3에서 0점을 부여함."
+        ],
+        "student_id": "S009",
+        "lesson_id": "L2",
+        "answer_id": "A2-09",
+        "question_id": "Q02",
+        "rubric_version": 1,
+        "total_score": 2,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 19.153237199992873
+    },
+    {
+      "answer_id": "A2-10",
+      "expected_total": 0,
+      "predicted_total": 0,
+      "expected_errors": [
+        "INCOMPLETE"
+      ],
+      "predicted_errors": [
+        "INCOMPLETE"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 0,
+            "evidence": "",
+            "reason": "답안이 공란이므로 합동 여부를 판단하지 않았습니다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 0,
+            "evidence": "",
+            "reason": "답안이 공란이므로 각과 변의 관계에 대한 설명이 없습니다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 0,
+            "evidence": "",
+            "reason": "답안이 공란이므로 반례가 제시되지 않았습니다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 0,
+            "evidence": "",
+            "reason": "답안이 공란이므로 풀이에 대한 전달 내용이 없습니다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "INCOMPLETE",
+            "evidence": "",
+            "explanation": "학생의 답안이 비어 있어 미완성 상태입니다."
+          }
+        ],
+        "review_notes": [
+          "학생 답안이 완전히 공란으로 제출되어 모든 루브릭 항목에서 0점 처리하였습니다."
+        ],
+        "student_id": "S010",
+        "lesson_id": "L2",
+        "answer_id": "A2-10",
+        "question_id": "Q02",
+        "rubric_version": 1,
+        "total_score": 0,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 20.553635100019164
+    }
+  ]
+}

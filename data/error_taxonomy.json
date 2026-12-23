@@ -1,0 +1,42 @@
+[
+  {
+    "code": "CONCEPT_ERROR",
+    "definition": "합동 조건의 의미를 오해하거나 적용 불가능한 조건 사용",
+    "instruction": "끼인각과 비끼인각, AAA 반례 비교"
+  },
+  {
+    "code": "CORRESPONDENCE_ERROR",
+    "definition": "대응 대상이나 순서를 잘못 연결",
+    "instruction": "꼭짓점/변/각 색 표시"
+  },
+  {
+    "code": "UNSUPPORTED_REASONING",
+    "definition": "그림에 보이는 사실을 가정하거나 미제시 조건 사용",
+    "instruction": "주어진 조건과 추론한 사실 구분"
+  },
+  {
+    "code": "REASONING_OMISSION",
+    "definition": "근거 또는 연결의 필요한 단계 누락",
+    "instruction": "조건→정리→판단 연결"
+  },
+  {
+    "code": "CONCLUSION_ERROR",
+    "definition": "조건 분석 후 합동 판단이 부정확",
+    "instruction": "근거와 최종 판단의 정합성 확인"
+  },
+  {
+    "code": "NOTATION_ERROR",
+    "definition": "수학적 표기 자체의 오류",
+    "instruction": "기호 읽기와 표현 수정"
+  },
+  {
+    "code": "INCOMPLETE",
+    "definition": "미완성 또는 공란",
+    "instruction": "학생에게 풀이 과정 확인"
+  },
+  {
+    "code": "OFF_TASK",
+    "definition": "문항 요구와 다른 풀이",
+    "instruction": "요구 사항 재확인"
+  }
+]

@@ -1,0 +1,25 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_api_schema (test_pipeline.TestPipeline.test_api_schema) ... ok
+test_assess (test_pipeline.TestPipeline.test_assess) ... ok
+test_bad_evidence (test_pipeline.TestPipeline.test_bad_evidence) ... ok
+test_dataset (test_pipeline.TestPipeline.test_dataset) ... ok
+test_feedback (test_pipeline.TestPipeline.test_feedback) ... ok
+test_group (test_pipeline.TestPipeline.test_group) ... ok
+test_mock_gemini_http (test_pipeline.TestPipeline.test_mock_gemini_http) ... ok
+test_mock_openai_http (test_pipeline.TestPipeline.test_mock_openai_http) ... ok
+test_overflow (test_pipeline.TestPipeline.test_overflow) ... ok
+test_pdf (test_pipeline.TestPipeline.test_pdf) ... ok
+test_rubric (test_pipeline.TestPipeline.test_rubric) ... ok
+test_unapproved (test_pipeline.TestPipeline.test_unapproved) ... ok
+test_vision (test_pipeline.TestPipeline.test_vision) ... ok
+test_api (test_views.ViewsTests.test_api) ... ok
+test_current_draft_not_aggregate (test_views.ViewsTests.test_current_draft_not_aggregate) ... ok
+test_duplicate (test_views.ViewsTests.test_duplicate) ... ok
+test_metrics (test_views.ViewsTests.test_metrics) ... ok
+test_student (test_views.ViewsTests.test_student) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.425s
+
+OK

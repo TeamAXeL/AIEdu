@@ -1,0 +1,297 @@
+{
+  "warning": "Synthetic, provisional labels; approval is fixture simulation only. Not teacher evaluation.",
+  "provider": "gemini",
+  "requested": 5,
+  "successful": 4,
+  "mae": 0.5,
+  "exact_match": 0.5,
+  "macro_f1_observed_labels": 0.7777777777777778,
+  "label_stats": {
+    "CONCEPT_ERROR": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "f1": 0.6666666666666666
+    },
+    "CONCLUSION_ERROR": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null
+    },
+    "CORRESPONDENCE_ERROR": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "INCOMPLETE": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null
+    },
+    "NOTATION_ERROR": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null
+    },
+    "OFF_TASK": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null
+    },
+    "REASONING_OMISSION": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "f1": 0.6666666666666666
+    },
+    "UNSUPPORTED_REASONING": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null
+    }
+  },
+  "rows": [
+    {
+      "answer_id": "A1-01",
+      "expected_total": 10,
+      "predicted_total": 10,
+      "expected_errors": [],
+      "predicted_errors": [],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 3,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E.",
+            "reason": "주어진 대응 조건인 두 변과 한 각의 조건(총 세 쌍)을 정확하게 모두 서술하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 3,
+            "evidence": "두 변과 끼인각이 같으므로 SAS 합동이다.",
+            "reason": "두 변과 그 끼인각이 같음을 SAS 합동 조건과 정확히 연결하여 설명하였다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 2,
+            "evidence": "△ABC≡△DEF.",
+            "reason": "삼각형이 합동임을 판단하였고 대응 순서도 정확하게 서술하였다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E. 두 변과 끼인각이 같으므로 SAS 합동이다. △ABC≡△DEF.",
+            "reason": "서술과 기호의 의미가 모두 명확하여 풀이의 전달이 완벽하다."
+          }
+        ],
+        "errors": [],
+        "review_notes": [
+          "학생의 답안이 모범 답안과 일치하며 루브릭의 모든 평가 기준에서 만점을 충족한다."
+        ],
+        "student_id": "S001",
+        "lesson_id": "L1",
+        "answer_id": "A1-01",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 10,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 32.409096899966244
+    },
+    {
+      "answer_id": "A1-02",
+      "expected_total": 7,
+      "predicted_total": 7,
+      "expected_errors": [
+        "CONCEPT_ERROR"
+      ],
+      "predicted_errors": [
+        "CONCEPT_ERROR"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 3,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E.",
+            "reason": "주어진 세 쌍의 대응 조건(두 변과 그 사이의 각)을 모두 정확히 서술하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 0,
+            "evidence": "SSS 합동이다.",
+            "reason": "두 변과 끼인각 조건이 주어졌음에도 SSS 합동으로 잘못 적용하여 개념 오류가 발생하였다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 2,
+            "evidence": "△ABC≡△DEF.",
+            "reason": "합동 판별은 틀렸으나 합동 기호와 대응 순서 자체는 문제의 기호에 맞게 올바르게 작성되었다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E. SSS 합동이다. △ABC≡△DEF.",
+            "reason": "풀이의 서술과 기호의 사용이 명확하여 전달력에 문제가 없다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "CONCEPT_ERROR",
+            "evidence": "SSS 합동이다.",
+            "explanation": "두 변과 그 끼인각(SAS) 조건임에도 SSS 합동으로 잘못 판단하여 개념 오류가 발생했다."
+          }
+        ],
+        "review_notes": [
+          "학생이 조건은 모두 나열했으나 합동 조건을 잘못 적용(SAS 대신 SSS 기재)하여 C2에서 0점 처리하고 CONCEPT_ERROR를 부여함."
+        ],
+        "student_id": "S002",
+        "lesson_id": "L1",
+        "answer_id": "A1-02",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 7,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 14.290556700027082
+    },
+    {
+      "answer_id": "A1-03",
+      "expected_total": 7,
+      "predicted_total": 6,
+      "expected_errors": [
+        "CORRESPONDENCE_ERROR",
+        "REASONING_OMISSION"
+      ],
+      "predicted_errors": [
+        "REASONING_OMISSION",
+        "CORRESPONDENCE_ERROR"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 3,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E.",
+            "reason": "주어진 세 가지 대응 조건(두 변과 그 사이의 각)을 모두 정확하게 서술하였다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 1,
+            "evidence": "SAS.",
+            "reason": "SAS 합동이라는 명칭을 적었으나, 두 변과 끼인각이 같다는 근거에 대한 설명이나 연결이 불명확하다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 1,
+            "evidence": "△ABC≡△DFE.",
+            "reason": "합동임은 바르게 판단했으나 삼각형의 대응 순서(F와 E의 순서)가 잘못되었다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "AB=DE, BC=EF, ∠B=∠E. SAS. △ABC≡△DFE.",
+            "reason": "풀이의 전반적인 의미는 파악할 수 있으나 합동 조건의 근거 설명 부족 및 대응 순서 오류가 있어 일부 표현이 모호하다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "REASONING_OMISSION",
+            "evidence": "SAS.",
+            "explanation": "SAS 합동 조건을 사용하였으나 왜 이 조건이 성립하는지에 대한 구체적인 설명이나 연결 과정이 누락되었다."
+          },
+          {
+            "code": "CORRESPONDENCE_ERROR",
+            "evidence": "△ABC≡△DFE.",
+            "explanation": "삼각형의 대응하는 꼭짓점 순서에 맞지 않게 잘못 표기하였다."
+          }
+        ],
+        "review_notes": [
+          "학생이 조건들을 나열하고 SAS를 언급했으나 상세한 연결 설명이 부족하여 C2에서 감점함.",
+          "대응 점이 잘못된 채로 결론을 내려서 C3에서 대응 순서 오류로 감점함."
+        ],
+        "student_id": "S003",
+        "lesson_id": "L1",
+        "answer_id": "A1-03",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 6,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 20.704383299977053
+    },
+    {
+      "answer_id": "A1-04",
+      "failure": "HTTP 503: service temporarily unavailable",
+      "seconds": 36.79657819995191
+    },
+    {
+      "answer_id": "A1-05",
+      "expected_total": 5,
+      "predicted_total": 4,
+      "expected_errors": [
+        "CONCEPT_ERROR"
+      ],
+      "predicted_errors": [
+        "REASONING_OMISSION"
+      ],
+      "assessment": {
+        "scores": [
+          {
+            "criterion_id": "C1",
+            "score": 2,
+            "evidence": "AB=DE, BC=EF.",
+            "reason": "AB=DE와 BC=EF 두 쌍의 변이 같음을 정확하게 제시하였으나 세 번째 조건은 제시하지 않아 두 쌍만 정확하다."
+          },
+          {
+            "criterion_id": "C2",
+            "score": 1,
+            "evidence": "두 변이 같아서 합동이다.",
+            "reason": "두 변이 같다는 점을 언급하였으나 SAS 합동 조건이나 끼인각에 대한 언급이 누락되어 연결이 불명확하다."
+          },
+          {
+            "criterion_id": "C3",
+            "score": 0,
+            "evidence": "두 변이 같아서 합동이다.",
+            "reason": "합동이라는 판단은 하였으나 구체적인 합동 기호나 대응 순서에 대한 언급이 없어 대응 순서가 누락되었다."
+          },
+          {
+            "criterion_id": "C4",
+            "score": 1,
+            "evidence": "AB=DE, BC=EF. 두 변이 같아서 합동이다.",
+            "reason": "일부 표현이 모호하고 각의 조건 및 합동 조건의 이름이 빠져 있으나, 제시된 조건과 서술의 의미 자체는 일부 파악이 가능하다."
+          }
+        ],
+        "errors": [
+          {
+            "code": "REASONING_OMISSION",
+            "evidence": "두 변이 같아서 합동이다.",
+            "explanation": "각 B와 각 E가 같다는 조건과 끼인각에 대한 설명, 그리고 정확한 합동 조건의 이름(SAS)이 누락되었다."
+          }
+        ],
+        "review_notes": [
+          "학생이 변의 조건 두 쌍은 정확히 적었으나 각의 조건과 SAS 합동 조건 이름을 누락하여 C2와 C3에서 감점함.",
+          "대응 순서와 관련된 결론이 누락되어 C3는 0점 처리함."
+        ],
+        "student_id": "S005",
+        "lesson_id": "L1",
+        "answer_id": "A1-05",
+        "question_id": "Q01",
+        "rubric_version": 1,
+        "total_score": 4,
+        "max_score": 10,
+        "approved": false
+      },
+      "seconds": 12.79779330000747
+    }
+  ]
+}

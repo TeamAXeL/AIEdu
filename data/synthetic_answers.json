@@ -1,0 +1,558 @@
+[
+  {
+    "answer_id": "A1-01",
+    "student_id": "S001",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠B=∠E. 두 변과 끼인각이 같으므로 SAS 합동이다. △ABC≡△DEF.",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 2,
+      "C4": 2
+    },
+    "expected_total": 10,
+    "expected_errors": [],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-02",
+    "student_id": "S002",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠B=∠E. SSS 합동이다. △ABC≡△DEF.",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 0,
+      "C3": 2,
+      "C4": 2
+    },
+    "expected_total": 7,
+    "expected_errors": [
+      "CONCEPT_ERROR"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-03",
+    "student_id": "S003",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠B=∠E. SAS. △ABC≡△DFE.",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 1,
+      "C3": 1,
+      "C4": 2
+    },
+    "expected_total": 7,
+    "expected_errors": [
+      "CORRESPONDENCE_ERROR",
+      "REASONING_OMISSION"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-04",
+    "student_id": "S004",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "SAS 합동이다.",
+    "expected_scores": {
+      "C1": 0,
+      "C2": 1,
+      "C3": 1,
+      "C4": 2
+    },
+    "expected_total": 4,
+    "expected_errors": [
+      "REASONING_OMISSION"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-05",
+    "student_id": "S005",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF. 두 변이 같아서 합동이다.",
+    "expected_scores": {
+      "C1": 2,
+      "C2": 0,
+      "C3": 1,
+      "C4": 2
+    },
+    "expected_total": 5,
+    "expected_errors": [
+      "CONCEPT_ERROR"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-06",
+    "student_id": "S006",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠B=∠E. 두 변과 끼인각이 같으므로 SAS이지만 합동이 아니다.",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 0,
+      "C4": 2
+    },
+    "expected_total": 8,
+    "expected_errors": [
+      "CONCLUSION_ERROR"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-07",
+    "student_id": "S007",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠B=∠E. AC=DF도 주어졌으므로 SSS 합동. △ABC≡△DEF.",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 0,
+      "C3": 2,
+      "C4": 2
+    },
+    "expected_total": 7,
+    "expected_errors": [
+      "UNSUPPORTED_REASONING",
+      "CONCEPT_ERROR"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-08",
+    "student_id": "S008",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠B=∠E. 두 변과 사이각이 같다. 그래서 A-D, B-E, C-F 순서로 합동.",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 2,
+      "C4": 2
+    },
+    "expected_total": 10,
+    "expected_errors": [],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-09",
+    "student_id": "S009",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠A=∠D. SAS 합동이다.",
+    "expected_scores": {
+      "C1": 2,
+      "C2": 0,
+      "C3": 1,
+      "C4": 2
+    },
+    "expected_total": 5,
+    "expected_errors": [
+      "CORRESPONDENCE_ERROR",
+      "CONCEPT_ERROR"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-10",
+    "student_id": "S010",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "",
+    "expected_scores": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0
+    },
+    "expected_total": 0,
+    "expected_errors": [
+      "INCOMPLETE"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A1-11",
+    "student_id": "S011",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠B=∠E. 이 세 조건으로 SAS 합동. △ABC≡△DEF.",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 2,
+      "C3": 2,
+      "C4": 2
+    },
+    "expected_total": 9,
+    "expected_errors": [
+      "REASONING_OMISSION"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  },
+  {
+    "answer_id": "A1-12",
+    "student_id": "S012",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "삼각형의 내각의 합은 180도이다.",
+    "expected_scores": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 2
+    },
+    "expected_total": 2,
+    "expected_errors": [
+      "OFF_TASK"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  },
+  {
+    "answer_id": "A1-13",
+    "student_id": "S013",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠B=∠E. 두 변과 끼인각이 같아서 SAS. △ABC=△DEF (합동이라는 뜻).",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 2,
+      "C4": 2
+    },
+    "expected_total": 10,
+    "expected_errors": [
+      "NOTATION_ERROR"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  },
+  {
+    "answer_id": "A1-14",
+    "student_id": "S014",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF. ∠B=∠E까지 같아서",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 0,
+      "C3": 0,
+      "C4": 2
+    },
+    "expected_total": 5,
+    "expected_errors": [
+      "INCOMPLETE"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  },
+  {
+    "answer_id": "A1-15",
+    "student_id": "S015",
+    "lesson_id": "L1",
+    "question_id": "Q01",
+    "text": "AB=DE, BC=EF, ∠B=∠E. 두 변 사이의 각도 같으니 두 삼각형은 합동이고 A는 D, B는 E, C는 F와 대응한다.",
+    "expected_scores": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 2,
+      "C4": 2
+    },
+    "expected_total": 10,
+    "expected_errors": [],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  },
+  {
+    "answer_id": "A2-01",
+    "student_id": "S001",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "아니다. 변이 2cm인 정삼각형과 4cm인 정삼각형은 모두 각이 60도지만 변이 달라 합동이 아니다.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 3,
+      "C3": 4,
+      "C4": 2
+    },
+    "expected_total": 10,
+    "expected_errors": [],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-02",
+    "student_id": "S002",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "그렇다. AAA 합동 조건이다.",
+    "expected_scores": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 2
+    },
+    "expected_total": 2,
+    "expected_errors": [
+      "CONCEPT_ERROR"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-03",
+    "student_id": "S003",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "아니다. 각은 같아도 길이는 달라질 수 있다.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 3,
+      "C3": 0,
+      "C4": 2
+    },
+    "expected_total": 6,
+    "expected_errors": [
+      "REASONING_OMISSION"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-04",
+    "student_id": "S004",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "아니다. 큰 삼각형과 작은 삼각형.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 0,
+      "C3": 1,
+      "C4": 2
+    },
+    "expected_total": 4,
+    "expected_errors": [
+      "REASONING_OMISSION"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-05",
+    "student_id": "S005",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "그렇다. 각 세 개가 같으면 크기도 같기 때문이다.",
+    "expected_scores": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 2
+    },
+    "expected_total": 2,
+    "expected_errors": [
+      "CONCEPT_ERROR"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-06",
+    "student_id": "S006",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "아니다. 한 삼각형을 두 배로 확대하면 각은 그대로이고 변은 두 배다. 합동은 아니다.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 3,
+      "C3": 3,
+      "C4": 2
+    },
+    "expected_total": 9,
+    "expected_errors": [],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-07",
+    "student_id": "S007",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "아니다. 정삼각형 두 개의 각각 60도 각은 같아도 변의 길이가 서로 다를 수 있다.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 3,
+      "C3": 3,
+      "C4": 2
+    },
+    "expected_total": 9,
+    "expected_errors": [],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-08",
+    "student_id": "S008",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "아니다. 한 변이 3cm인 정삼각형과 5cm인 정삼각형. 둘 다 세 각이 60도이고 크기가 다르다.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 3,
+      "C3": 4,
+      "C4": 2
+    },
+    "expected_total": 10,
+    "expected_errors": [],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-09",
+    "student_id": "S009",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "아니다. 각 60도인 삼각형과 각 90도인 삼각형.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 0,
+      "C3": 0,
+      "C4": 2
+    },
+    "expected_total": 3,
+    "expected_errors": [
+      "CONCEPT_ERROR",
+      "UNSUPPORTED_REASONING"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-10",
+    "student_id": "S010",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "",
+    "expected_scores": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0
+    },
+    "expected_total": 0,
+    "expected_errors": [
+      "INCOMPLETE"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "development"
+  },
+  {
+    "answer_id": "A2-11",
+    "student_id": "S011",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "세 각의 크기가 같아도 한쪽을 확대할 수 있다. 따라서 항상 합동은 아니다.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 3,
+      "C3": 2,
+      "C4": 2
+    },
+    "expected_total": 8,
+    "expected_errors": [
+      "REASONING_OMISSION"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  },
+  {
+    "answer_id": "A2-12",
+    "student_id": "S012",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "삼각형 넓이는 밑변 곱하기 높이 나누기 2.",
+    "expected_scores": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 2
+    },
+    "expected_total": 2,
+    "expected_errors": [
+      "OFF_TASK"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  },
+  {
+    "answer_id": "A2-13",
+    "student_id": "S013",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "아니다. 2cm, 4cm인 정삼각형은 각이 모두 60도지만 길이가 다르다.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 3,
+      "C3": 4,
+      "C4": 2
+    },
+    "expected_total": 10,
+    "expected_errors": [],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  },
+  {
+    "answer_id": "A2-14",
+    "student_id": "S014",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "아니다. 예를 들면 정삼각형이",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 0,
+      "C3": 1,
+      "C4": 2
+    },
+    "expected_total": 4,
+    "expected_errors": [
+      "INCOMPLETE"
+    ],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  },
+  {
+    "answer_id": "A2-15",
+    "student_id": "S015",
+    "lesson_id": "L2",
+    "question_id": "Q02",
+    "text": "항상 합동은 아니다. 각이 각각 60도인 두 정삼각형의 변이 1cm와 3cm이면 서로 포개지지 않는다.",
+    "expected_scores": {
+      "C1": 1,
+      "C2": 3,
+      "C3": 4,
+      "C4": 2
+    },
+    "expected_total": 10,
+    "expected_errors": [],
+    "label_status": "synthetic_provisional_not_teacher_verified",
+    "split": "holdout_candidate"
+  }
+]
