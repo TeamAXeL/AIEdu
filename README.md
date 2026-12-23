@@ -1,43 +1,540 @@
-> v0.2 업데이트: 먼저 INTEGRATION_V02.md를 읽어주세요. 아래는 원본 초안 참고입니다.
+# AXeL | 수학 학습 지원 AI Agent
 
-# AXeL AI 모듈 — 12/24 통합용
-교사용 웹의 AI 백엔드 초안. 문제 생성 기능 없음. 팀 기존 저장소에 병합한 것은 아님.
+> 서술형 풀이 진단과 맞춤형 피드백으로 교사의 개별화 수업을 지원하는 AI 에이전트
 
-## 실행 (Windows PowerShell)
-```powershell
+**2026 AIEdu 경진대회 · AI Agent 개발 부문**
+
+[서비스 흐름](#3-서비스-전체-흐름) · [실행 방법](#8-실행-방법) · [API 명세](#9-ai-api-연동-명세) · [통합 가이드](INTEGRATION_V02.md)
+
+## 1. 프로젝트 소개
+
+AXeL은 학생의 수학 서술형 풀이를 분석하여 개념 이해 수준과 오류 유형을 진단하고, 학생별·학습군별 맞춤형 피드백을 제공하는 교사용 AI 에이전트이다.
+
+단순히 학생 답안의 정오를 판별하거나 점수를 산출하는 데 그치지 않고, 평가 결과를 이후 수업에 활용할 수 있도록 지원하는 것을 목표로 한다.
+
+### 문제 인식
+
+- 서술형 평가의 채점과 개별 피드백 작성에 많은 시간이 소요됨.
+- 학생마다 발생하는 오류와 개념 이해 수준이 다르지만 개별화된 지도가 어려움.
+- 평가 결과가 점수 산출에 그치고 이후 수업으로 충분히 환류되지 못함.
+- 교사가 학생별 학습 이력과 반복되는 오류 유형을 체계적으로 관리하기 어려움.
+
+### 해결 방향
+
+- 손글씨 및 수학 기호 인식
+- 성취기준과 루브릭에 기반한 서술형 평가
+- 학생별 수학적 오류 유형 진단
+- 유사한 오류를 보이는 학생들의 학습군 구성
+- 학생별·학습군별 맞춤형 피드백
+- 차시별 학습 이력 관리 및 개별화 수업 지원
+
+> AXeL은 교사의 평가를 대체하지 않는다. AI가 분석과 초안 작성을 지원하며, 최종 평가와 교육적 판단은 교사가 수행한다.
+
+## 2. MVP 개발 범위
+
+| 항목 | 내용 |
+| --- | --- |
+| 사용자 | 교사 |
+| 사용 환경 | 웹 서비스, 교사 1인 사용 기준 |
+| 학교급 | 중학교 1학년 |
+| 교과 | 수학 |
+| 단원 | 도형 — 삼각형의 합동 |
+| 교육과정 | 2022 개정 교육과정 |
+| 평가 방식 | 서술형 평가 |
+| 입력 데이터 | 교사 등록 문항, 루브릭, 답안 이미지, 학습 이력 |
+| AI 모델 | Gemini 멀티모달 모델 |
+| 최종 의사결정 | 교사 검토 및 승인 |
+
+예선에서는 한 단원에 집중하여 전체 평가·피드백 흐름을 구현한다. 다른 단원 및 교과로의 확장은 추후 진행한다.
+
+## 3. 서비스 전체 흐름
+
+~~~mermaid
+flowchart TD
+    A["교사 · 단원과 성취기준 선택 및 기존 문항 등록"] --> B["AI · 루브릭 초안 추천"]
+    B --> C["교사 · 루브릭 수정 및 확정"]
+    C --> D["답안 이미지 또는 PDF 업로드"]
+    D --> E["AI · 손글씨와 수식 인식"]
+    E --> F["교사 · 인식 결과 확인 및 수정"]
+    F --> G["AI · 루브릭 기반 채점과 오류 유형 및 이해 수준 진단"]
+    G --> H["교사 · 평가 결과 검토 및 승인"]
+    H --> I["학생별 진단 및 학습 이력 분석"]
+    H --> J["오류 유형별 학습군 분류"]
+    I --> K["학생별 피드백 초안"]
+    J --> L["학습군별 피드백 초안"]
+    K --> M["교사 · 피드백 수정 및 승인"]
+    L --> M
+    M --> N["대시보드 및 차시별 학습 이력"]
+    N --> O["다음 차시 개별화 수업"]
+~~~
+
+## 4. 핵심 기능 및 화면 구성
+
+| 화면 | 주요 기능 | 연동 AI 기능 |
+| --- | --- | --- |
+| 홈 대시보드 | 학급 전체 이해도, 최근 차시 평가 현황 | 평가 결과 집계 |
+| 평가 설정 | 성취기준 선택, 문항 등록, 루브릭 설정 | 루브릭 추천 |
+| 답안 업로드 | 이미지·PDF 업로드, 인식 결과 수정 | 멀티모달 OCR |
+| 진단 결과 | 학생별 점수, 채점 근거, 오류 유형 확인 | 서술형 채점 및 진단 |
+| 학습군 분석 | 오류 유형별 학생 그룹 및 특성 확인 | 규칙 기반 그룹 분류 |
+| 맞춤형 피드백 | 학생별·학습군별 피드백 검토 및 승인 | LLM 피드백 생성 |
+| 학생 상세 | 차시별 평가 이력, 학습 경향 메모 | 학습 이력 기반 분석 |
+
+### UI/UX 디자인
+
+Figma 와이어프레임 및 유저 플로우 (링크 추가 예정)
+
+프론트엔드 개발은 Figma 와이어프레임을 기준으로 진행한다. 화면 구성이나 핵심 사용자 흐름 변경이 필요한 경우 팀 내 공유 후 수정한다.
+
+## 5. AI 시스템 구조
+
+~~~mermaid
+flowchart TD
+    UI["교사용 웹"] <--> BE["웹 백엔드"]
+    BE <--> DB[("평가 및 학습 이력 저장소")]
+    BE <--> API["FastAPI AI 인터페이스"]
+    subgraph AX["AXeL AI 모듈"]
+        V["Pydantic 데이터 검증"]
+        V <--> R["루브릭 추천"]
+        V <--> O["답안 OCR"]
+        V <--> A["채점 및 진단"]
+        V <--> G["규칙 기반 학습군 분류"]
+        V <--> F["맞춤형 피드백"]
+    end
+    API <--> V
+    R & O & A & F <--> L["Gemini API"]
+~~~
+
+> ※ 위 구조는 최종 통합 목표이며, 웹 백엔드 및 학습 이력 저장소와의 연동은 별도로 진행한다.
+
+### 5.1 루브릭 추천
+
+교사가 등록한 성취기준, 평가 문항, 모범 답안을 바탕으로 평가 요소 및 평가 기준 초안을 제안한다.
+
+- 평가 요소별 배점
+- 점수별 세부 판단 기준
+- 문항 총점과 루브릭 배점 합계 일치 검증
+- 교사의 직접 입력, 수정 및 최종 승인
+
+AI가 새로운 평가 문항을 출제하는 기능은 포함하지 않는다.
+
+### 5.2 손글씨 및 수식 인식
+
+Gemini의 멀티모달 기능을 활용하여 학생 답안 이미지에서 한글, 숫자, 수학 기호, 풀이 과정을 추출한다.
+
+- 답안 내용 추출
+- 불확실한 인식 구간 표시
+- 도형 관련 정보 추출
+- 교사 확인 및 수정
+
+OCR 과정에서 학생 답안의 수학적 오류를 임의로 수정하지 않는다.
+
+### 5.3 루브릭 기반 채점 및 진단
+
+교사가 확정한 답안 인식 결과와 루브릭을 바탕으로 평가를 수행한다.
+
+- 평가 요소별 점수
+- 답안에서 추출한 채점 근거
+- 점수 산출 이유
+- 오류 유형
+- 교사 검토 필요 사항
+
+Pydantic과 Python 검증 로직을 사용하여 출력 형식, 배점 범위, 채점 근거 등을 검증한다.
+
+### 5.4 오류 유형 체계
+
+| 코드 | 오류 유형 | 설명 |
+| --- | --- | --- |
+| `CONCEPT_ERROR` | 개념 오류 | 수학적 개념이나 성질을 잘못 이해함 |
+| `CORRESPONDENCE_ERROR` | 대응 관계 오류 | 대응점, 대응변, 대응각을 잘못 연결함 |
+| `REASONING_OMISSION` | 논리적 근거 누락 | 필요한 풀이 근거나 설명이 생략됨 |
+| `UNSUPPORTED_REASONING` | 근거 없는 추론 | 주어지지 않은 조건을 임의로 가정함 |
+| `CONCLUSION_ERROR` | 결론 오류 | 최종 판단이나 결론이 잘못됨 |
+| `NOTATION_ERROR` | 기호 및 표현 오류 | 수학적 기호 및 표현을 잘못 사용함 |
+| `INCOMPLETE` | 미완성 풀이 | 풀이를 완료하지 못함 |
+| `OFF_TASK` | 문항과 무관한 답안 | 평가 문항과 관련 없는 내용을 작성함 |
+
+현재 오류 유형은 프로토타입용 분류 체계이며, 교사 검토와 선행연구 분석을 통해 보완한다.
+
+### 5.5 학습군 분류
+
+AI가 진단하고 교사가 승인한 오류 유형을 기반으로 학생을 학습군으로 분류한다.
+
+- Python 규칙 기반 분류
+- 동일 학생의 복수 학습군 소속 허용
+- 학습군별 학생 수 및 주요 오류 집계
+- 미승인 평가 결과 제외
+
+학습군은 학생의 고정적인 능력 수준을 나타내는 것이 아니라 해당 차시에서 관찰된 학습상의 어려움을 나타낸다.
+
+### 5.6 맞춤형 피드백
+
+#### 학생별 피드백
+
+- 학생의 강점
+- 개념 이해 수준 및 오류 원인에 대한 진단
+- 이전 차시 학습 이력
+- 개선을 위한 학습 방향
+- 교사가 활용할 수 있는 지도 방안
+
+#### 학습군별 피드백
+
+- 공통 오류 유형 및 학습 특성
+- 주요 오개념과 부족한 개념
+- 학습군별 보충 지도 방향
+- 다음 차시 수업 전략
+
+학생에게 제공하는 피드백은 모두 교사가 검토한 후 확정한다.
+
+## 6. 기술 스택
+
+| 영역 | 기술 |
+| --- | --- |
+| AI | Gemini API, Multimodal LLM |
+| AI Backend | Python, FastAPI |
+| 데이터 검증 | Pydantic |
+| API 통신 | HTTPX, REST API, JSON |
+| 이미지 처리 | Pillow |
+| 학습군 분류 | Python Rule-based Algorithm |
+| 환경변수 관리 | python-dotenv |
+| 테스트 | unittest |
+| UI/UX | Figma |
+| 협업 | Git, GitHub |
+
+프론트엔드 및 웹 백엔드 기술 스택은 통합 과정에서 확정·반영한다.
+
+## 7. AI 모듈 구조
+
+[통합 가이드](INTEGRATION_V02.md) · [OpenAPI 명세](openapi.json)
+
+~~~text
+AIEdu/
+├── axel/
+│   ├── api.py           # FastAPI 인터페이스
+│   ├── provider.py      # LLM API 연결 및 예외 처리
+│   ├── schemas.py       # Pydantic 입출력 스키마
+│   ├── rubric.py        # 루브릭 추천
+│   ├── vision.py        # 손글씨 및 수식 인식
+│   ├── assessment.py    # 서술형 채점 및 오류 진단
+│   ├── grouping.py      # 오류 유형별 학습군 분류
+│   ├── feedback.py      # 학생별·학습군별 피드백
+│   └── read_models.py   # 차시 및 학생별 조회 데이터
+├── data/
+│   ├── questions.json
+│   ├── rubrics.json
+│   ├── synthetic_answers.json
+│   └── ui_demo/
+│
+├── tests/
+│   ├── test_pipeline.py
+│   └── test_views.py
+│
+├── evaluate.py          # AI 성능 평가
+├── smoke_gemini.py      # Gemini API 연결 테스트
+├── requirements.txt
+
+├── .gitignore
+└── README.md
+~~~
+
+## 8. 실행 방법
+
+### 8.1 프로젝트 설치
+
+~~~powershell
+git clone https://github.com/TeamAXeL/AIEdu.git
+cd AIEdu
+
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-$env:AXEL_PROVIDER="gemini"
-$env:GEMINI_API_KEY="개인 API 키"
-$env:GEMINI_MODEL="gemini-3.5-flash-lite"
+
+python -m pip install -r requirements.txt
+~~~
+
+### 8.2 환경변수 설정
+
+프로젝트 루트에 .env 파일을 생성한다.
+
+~~~dotenv
+AXEL_PROVIDER=gemini
+GEMINI_API_KEY=YOUR_API_KEY
+GEMINI_MODEL=gemini-3.5-flash-lite
+~~~
+
+API Key는 각자 발급받아 로컬 환경에 설정한다. 모델명은 해당 API Key에서 접근 가능한 모델에 맞게 설정한다.
+
+실제 API Key가 포함된 .env 파일은 절대 GitHub에 업로드하지 않는다.
+
+### 8.3 Gemini API 연결 확인
+
+~~~powershell
+python smoke_gemini.py --live
+~~~
+
+### 8.4 AI 서버 실행
+
+~~~powershell
+python -m uvicorn axel.api:app --host 127.0.0.1 --port 8000 --reload
+~~~
+
+- API 문서: http://127.0.0.1:8000/docs
+- 서버 상태: http://127.0.0.1:8000/health
+
+Swagger UI를 통해 각 AI 기능의 입력값과 출력값을 확인할 수 있다.
+
+### 8.5 테스트 실행
+
+~~~powershell
 python -m unittest discover -s tests -v
-python -m uvicorn axel.api:app --port 8000
-```
-다른 터미널 또는 브라우저에서 http://127.0.0.1:8000/docs 사용. OpenAI로 변경할 때 AXEL_PROVIDER=openai, OPENAI_API_KEY, OPENAI_MODEL=gpt-6.1-terra 설정. 모델 제공 여부는 계정에서 확인. API 호출은 비용 발생 가능. .env.example은 참고용이고 자동 로드하지 않는다. 키는 프론트·Git·노션에 넣지 않는다.
+~~~
 
-## 유진 연동
-- 기존 FastAPI 앱이면 axel 패키지를 복사하여 함수 직접 호출하거나 별도 서비스로 실행. OpenAPI 명세 openapi.json 제공.
-- POST /ai/rubric: Question -> Rubric (approved=false)
-- POST /ai/recognize: RecognitionRequest (base64 이미지, MIME, 가상/성인 데모 확인) -> Recognition (approved=false)
-- POST /ai/assess: AssessRequest(교사 확정 문항·루브릭·전사) -> Assessment (approved=false)
-- POST /ai/group: GroupRequest(동일 차시의 확정 Assessment 목록) -> GroupResult
-- POST /ai/feedback/student: StudentFeedbackRequest(현재 확정 결과, 이전 확정 이력, 관찰 메모) -> Feedback (초안)
-- POST /ai/feedback/group: GroupFeedbackRequest -> Feedback (초안)
+Gemini API로 개발용 답안 5건을 평가한다.
 
-DB는 유진 담당: teacher account/session, question ID, rubric version, original image reference, OCR 교사 수정·승인, assessment AI 원본 및 교사 수정·승인, feedback AI 원본 및 교사 수정·승인을 저장. 이 예제는 stateless이므로 승인 여부를 요청 데이터로 받는다. 실제 서비스에서는 교사 세션 및 DB의 승인 상태를 신뢰 원천으로 사용(클라이언트가 approved=true 보내는 것만 믿지 말 것). 기존 확정 루브릭 변경 시 새 version, 채점 결과는 rubric_version에 연결. 교사 점수 편집 후 서버에서 재합산 및 범위 검증. 날짜/차시 순서로 이전 이력 정렬, 같은 문항/답안 중복 저장 방지. 학습군은 복수 소속으로 count 합계가 학급 크기를 초과할 수 있음. 미승인 학생은 pending으로 분리. NO_OBSERVED_ERROR는 해당 평가에서 오류 미관찰이지 성취수준이나 학생의 고정 능력 판정 아님.
+~~~powershell
+python evaluate.py --live --split development --limit 5
+~~~
 
-## 데모 데이터
-data/questions.json: 외부 기존 문항 사례 2개의 요약 (교사 등록 전 확인 필요).
-data/rubrics.json: AXeL 개발용 루브릭 초안, 공식 루브릭/교사 검증 아님.
-data/synthetic_answers.json: 15명 가상 학생 × 2차시 30건, 텍스트와 임시 라벨. 실제 학생 아님; 채점 라벨 교사 검토 필요.
-data/error_taxonomy.json: 선행연구 바탕 운영 분류 제안.
-make_data.py로 재생성. 가상 답안 10장을 팀원이 직접 손으로 써 촬영한 뒤 OCR 평가.
-교사 1인 시연에서만 사용. 미성년자 실제 데이터/사진은 이 프로토타입 외부 API에 업로드하지 않는다. 가상 데이터 및 성인이 작성한 데모 답안만. 이미지 메타데이터 제거는 하지만 화면에 이름·학번이 보이면 업로드 전 가려야 한다. 데이터/관찰 메모에도 식별 정보 금지. 실제 사용은 학교 승인, 계약·보안 검토, 개인정보 처리 절차 후 별도로 개발. 이미지에는 답안 영역만 포함. PDF는 프론트 또는 백엔드에서 페이지별 PNG 변환 후 개별 요청; PDF 자체 업로드는 이 버전 미구현.
+API 호출 비용 및 사용량 제한을 고려하여 소량의 데이터부터 테스트한다.
 
-## 검증
-python -m unittest discover -s tests -v
-12개 모의 응답/HTTP 및 API 스키마/검증 테스트 통과(실제 API 호출 아님).
-선택적 유료/무료 API 테스트:
-python evaluate.py --live --split holdout_candidate --limit 4
-결과 live_results.json: MAE, 완전일치율, 관측 라벨 macro F1, 실패율 확인. 평가 입력에 정답 라벨은 전달하지 않음. CLI의 approved=True는 개발용 승인 모의 상태. 임시 라벨 기준 값은 교사 채점 정확도로 해석 금지. 보안상 배포 전 인증/권한/속도제한 및 로그·삭제 정책 구현 필요.
+## 9. AI API 연동 명세
+
+| Method | Endpoint | 기능 |
+| --- | --- | --- |
+| GET | `/health` | AI 서버 상태 확인 |
+| POST | `/ai/rubric` | 루브릭 초안 추천 |
+| POST | `/ai/recognize` | 답안 이미지 인식 |
+| POST | `/ai/recognize/pdf` | PDF 답안 인식 |
+| POST | `/ai/assess` | 서술형 채점 및 오류 진단 |
+| POST | `/ai/group` | 학습군 분류 |
+| POST | `/ai/feedback/student` | 학생별 피드백 |
+| POST | `/ai/feedback/group` | 학습군별 피드백 |
+| POST | `/ai/views/lesson` | 차시별 대시보드 데이터 |
+| POST | `/ai/views/student` | 학생 상세 및 학습 이력 |
+
+### 연동 원칙
+
+- 세부 Request/Response 구조는 axel/schemas.py와 Swagger 문서를 기준으로 한다.
+- 웹 백엔드가 평가 및 학습 이력 저장을 담당한다.
+- AI 모듈은 필요한 데이터를 입력받아 구조화된 분석 결과를 반환한다.
+- 프론트엔드에서 Gemini API를 직접 호출하지 않는다.
+- 문항, 답안, 학생, 차시 ID를 유지하여 각 화면의 데이터를 연결한다.
+- AI API에서 오류가 발생하면 정상 평가 결과처럼 표시하지 않고 재시도 또는 검토 필요 상태를 표시한다.
+
+### 공통 데이터 관리 기준
+
+| 필드 | 의미 |
+| --- | --- |
+| `student_id` | 익명화된 학생 식별자 |
+| `lesson_id` | 차시 식별자 |
+| `question_id` | 평가 문항 식별자 |
+| `answer_id` | 답안 식별자 |
+| `rubric_version` | 적용된 루브릭 버전 |
+| `approved` | 교사 승인 여부 |
+
+교사 승인 여부는 실제 통합 서비스에서 백엔드가 관리하며, 프론트엔드에서 임의로 변경된 값을 그대로 신뢰하지 않는다.
+
+## 10. 현재 진행 상황
+
+2026.12.23 기준
+
+| 기능 | 진행 상태 |
+| --- | --- |
+| Gemini API 연결 | 완료 |
+| 가상 학생 답안 데이터 구축 | 완료 |
+| 손글씨 OCR | 실제 API 테스트 완료 |
+| 루브릭 추천 | 구현 완료, 배점 검증 오류 수정 중 |
+| 서술형 채점 | 실제 API 테스트 완료 |
+| 오류 유형 진단 | 실제 API 테스트 완료 |
+| 학습군 분류 | 가상 데이터 기반 테스트 완료 |
+| 학생별 피드백 | 실제 API 테스트 완료 |
+| 학습군별 피드백 | 실제 API 테스트 완료 |
+| 이전 차시 이력 기반 피드백 | 추가 검증 필요 |
+| FastAPI 인터페이스 | 구현 완료 |
+| 프론트·백엔드 통합 | 진행 예정 |
+| 실제 교사 검증 | 진행 예정 |
+
+### 초기 AI 평가 결과
+
+| 평가 지표 | 결과 |
+| --- | --- |
+| 평가 요청 건수 | 20건 |
+| 성공 건수 | 18건 |
+| API 응답 성공률 | 90% |
+| 채점 MAE | 0.944점 |
+| 채점 점수 완전 일치율 | 44.4% |
+| 오류 유형 Macro F1 | 0.814 |
+
+가상 학생 답안 및 임시 평가 라벨을 활용한 초기 개발 실험 결과이다. 실제 학생 대상 교육적 효과나 교사 채점과의 일치도를 검증한 결과는 아니다.
+
+현재 주요 개선 사항은 OCR 수학 기호 인식, 루브릭 배점 검증, 채점 일관성, API 503 오류 대응이다.
+
+## 11. 팀원 및 역할
+
+| 팀원 | 담당 영역 | 주요 작업 |
+| --- | --- | --- |
+| 세랑 | 기획 및 디자인 | 요구사항 정의, 와이어프레임, 유저 플로우, 보고서 및 제출 자료 |
+| 유진 | 프론트엔드·백엔드 | 웹 화면 구현, 데이터 관리, API 연동 |
+| 예나 | AI 및 자료조사 | 교육과정·선행연구 조사, 데이터 구축, AI 모듈 개발, 성능 평가 |
+| 예나·유진 | 통합 개발 | AI API 및 웹 서비스 연동, 통합 테스트 |
+
+### 개발 일정
+
+| 일정 | 작업 |
+| --- | --- |
+| 12/21 | 와이어프레임 및 유저 플로우 |
+| 12/24 | AI·프론트엔드·백엔드 초본 구현 및 연동 |
+| 12/25~12/29 | 통합 테스트, 오류 수정, 시연 준비, 보고서 작성 |
+| 12/30 | 예선 서류 제출 |
+| 01/05 | 본선 진출자 발표 |
+| 01/15 | 본선 발표 및 시상 |
+
+## 12. Git 협업 및 작업 규칙
+
+### 12.1 브랜치 전략
+
+main 브랜치는 정상적으로 실행되는 통합 버전을 유지한다.
+
+~~~text
+main
+├── feat/frontend
+├── feat/backend
+├── feat/ai
+├── feat/integration
+└── docs/project-report
+~~~
+
+세부 기능 단위로 브랜치를 생성해도 된다.
+
+~~~text
+feat/rubric-validation
+feat/answer-upload
+feat/student-dashboard
+fix/ocr-symbol
+~~~
+
+### 12.2 작업 시작 전
+
+~~~powershell
+git switch main
+git pull origin main
+
+git switch -c feat/작업명
+~~~
+
+### 12.3 작업 완료 후
+
+~~~powershell
+git status
+git add axel/feedback.py  # 예시 파일을 실제 수정한 경로로 바꿔 주세요
+git commit -m "feat: implement student feedback"
+git push -u origin feat/작업명
+~~~
+
+GitHub에서 Pull Request를 생성하고 변경사항을 팀원에게 공유한다.
+
+### 12.4 커밋 메시지 규칙
+
+| Prefix | 의미 |
+| --- | --- |
+| `feat:` | 기능 추가 |
+| `fix:` | 오류 수정 |
+| `refactor:` | 코드 구조 개선 |
+| `docs:` | README 및 문서 수정 |
+| `test:` | 테스트 코드 추가 및 수정 |
+| `chore:` | 환경설정, 패키지 관리 |
+| `style:` | UI 스타일 수정 |
+
+커밋 메시지 예시
+
+~~~text
+feat: implement rubric-based assessment
+fix: handle Gemini API 503 errors
+feat: connect student feedback API
+docs: update API integration guide
+~~~
+
+### 12.5 Pull Request 규칙
+
+PR에는 다음 사항을 포함한다.
+
+~~~markdown
+## 작업 내용
+-
+
+## 변경된 파일 및 기능
+-
+
+## 테스트 결과
+-
+
+## 팀원 확인 필요 사항
+-
+~~~
+
+- 작업 전 담당 영역을 확인하여 동일 파일의 동시 수정을 최소화한다.
+- 다른 팀원이 담당하는 핵심 파일을 수정해야 하는 경우 사전에 공유한다.
+- API 경로, 입출력 필드, 데이터 타입 변경 시 연동 담당자에게 반드시 전달한다.
+- main 반영 전 정상 실행 여부를 확인한다.
+- 테스트하지 않은 기능을 완료 상태로 표시하지 않는다.
+- main에 강제 push하지 않는다.
+- 충돌 발생 시 다른 팀원의 작업 내용을 임의로 삭제하지 않는다.
+
+## 13. AI 및 데이터 관리 원칙
+
+### Human-in-the-loop
+
+- AI의 루브릭은 초안으로만 제공한다.
+- OCR 결과는 교사가 수정할 수 있어야 한다.
+- 채점 및 오류 진단 결과는 교사가 최종 승인한다.
+- 승인되지 않은 평가 결과는 확정 학습 이력에 반영하지 않는다.
+- 학생별·학습군별 피드백은 자동 발송하지 않는다.
+
+### 개인정보 및 평가 윤리
+
+- 학생 실명, 연락처, 학교생활기록부 등 개인정보를 사용하지 않는다.
+- 초기 개발 및 시연에는 가상 학생 데이터를 사용한다.
+- 실제 학생 데이터 수집·활용은 학교 및 관계자의 동의와 관련 기준 검토 후 진행한다.
+- 무료 외부 AI API에 실제 학생 개인정보 또는 평가 답안을 무단 전송하지 않는다.
+- 학습군 정보를 학생에 대한 고정적인 능력 분류나 낙인으로 활용하지 않는다.
+- AI를 활용한 신규 평가 문항 출제 기능은 구현하지 않는다.
+
+### GitHub 업로드 금지 파일과 권장 .gitignore 설정
+
+~~~gitignore
+.env
+.env.*
+!.env.example
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+node_modules/
+dist/
+
+*.db
+*.sqlite
+*.sqlite3
+
+private_data/
+uploads/
+~~~
+
+실제 학생 답안, 개인정보가 포함된 자료, API Key, 개인 계정 인증 정보는 커밋하지 않는다.
+
+이미 API Key가 GitHub에 올라간 경우에는 파일 삭제만으로 해결되지 않으므로 해당 Key를 즉시 폐기하고 재발급한다.
+
+## 14. 향후 확장 방향
+
+- 다양한 수학 단원 및 학교급으로 확대
+- 실제 교사 평가와 AI 채점 결과 비교
+- 손글씨·수식 인식 정확도 개선
+- 채점 일관성 및 결과 신뢰성 개선
+- 장기 학습 이력 기반 맞춤형 피드백
+- 교사 관찰 정보 및 평가 데이터 연계
+- 타 교과 서술형 평가로 확장
+
+---
+
+**AXeL — 평가에서 끝나지 않고, 다음 수업으로 이어지는 AI.**
