@@ -3,3 +3,12 @@
 __pycache__/
 *.pyc
 live_results.json
+
+# Local student answer files
+student_answer_*
+
+# Local AI smoke-test outputs
+item_spec_result.json
+auto_item_spec_result.json
+worksheet_result.json
+

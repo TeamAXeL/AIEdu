@@ -32,7 +32,7 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(len({a["answer_id"] for a in rows}),30)
         self.assertTrue(all(sum(x["expected_scores"].values())==x["expected_total"] for x in rows))
     def test_rubric(self):
-        r=recommend_rubric(Q,FakeProvider({"criteria":[c.model_dump() for c in R.criteria]}))
+        r=recommend_rubric(Q,FakeProvider({c.criterion_id: {"label": c.label, **{f"score_{level.score}": level.description for level in c.levels}} for c in R.criteria}))
         self.assertFalse(r.approved)
     def test_vision(self):
         b=io.BytesIO(); Image.new("RGB",(32,32),"white").save(b,format="PNG")
@@ -73,7 +73,7 @@ class TestPipeline(unittest.TestCase):
         self.assertFalse(group_feedback(GroupFeedbackRequest(lesson_id="L1",group_code="D",assessments=[a]),FakeProvider(feedback_data())).approved)
     def test_api_schema(self):
         client=TestClient(app)
-        self.assertEqual(len(client.get("/openapi.json").json()["paths"]),10)
+        self.assertEqual(len(client.get("/openapi.json").json()["paths"]),12)
         self.assertEqual(client.post("/ai/group",json={"lesson_id":"L1","assessments":[]}).status_code,200)
     def test_mock_gemini_http(self):
         def handler(req):

@@ -362,10 +362,110 @@
           }
         }
       }
+    },
+    "/ai/item-spec": {
+      "post": {
+        "summary": "Item Spec Route",
+        "operationId": "item_spec_route_ai_item_spec_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ItemSpecRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemSpec"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/worksheet": {
+      "post": {
+        "summary": "Worksheet Route",
+        "operationId": "worksheet_route_ai_worksheet_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorksheetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Worksheet"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "ActivityStage": {
+        "properties": {
+          "minutes": {
+            "type": "integer",
+            "title": "Minutes"
+          },
+          "activity": {
+            "type": "string",
+            "title": "Activity"
+          },
+          "teacher_guidance": {
+            "type": "string",
+            "title": "Teacher Guidance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "minutes",
+          "activity",
+          "teacher_guidance"
+        ],
+        "title": "ActivityStage"
+      },
       "AssessRequest": {
         "properties": {
           "student_id": {
@@ -855,6 +955,167 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "ItemSpec": {
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "standard_code": {
+            "type": "string",
+            "title": "Standard Code"
+          },
+          "standard_text": {
+            "type": "string",
+            "title": "Standard Text"
+          },
+          "content_area": {
+            "type": "string",
+            "title": "Content Area"
+          },
+          "evaluation_elements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evaluation Elements"
+          },
+          "evaluation_purpose": {
+            "type": "string",
+            "title": "Evaluation Purpose"
+          },
+          "max_score": {
+            "type": "integer",
+            "title": "Max Score"
+          },
+          "estimated_difficulty": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Estimated Difficulty"
+          },
+          "difficulty_reason": {
+            "type": "string",
+            "title": "Difficulty Reason"
+          },
+          "difficulty_is_estimate": {
+            "type": "boolean",
+            "title": "Difficulty Is Estimate",
+            "default": true
+          },
+          "errors_are_anticipated": {
+            "type": "boolean",
+            "title": "Errors Are Anticipated",
+            "default": true
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/ItemSpecCriterion"
+            },
+            "type": "array",
+            "title": "Criteria"
+          },
+          "rubric": {
+            "$ref": "#/components/schemas/Rubric"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question_id",
+          "standard_code",
+          "standard_text",
+          "content_area",
+          "evaluation_elements",
+          "evaluation_purpose",
+          "max_score",
+          "estimated_difficulty",
+          "difficulty_reason",
+          "criteria",
+          "rubric"
+        ],
+        "title": "ItemSpec"
+      },
+      "ItemSpecCriterion": {
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "title": "Criterion Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "max_score": {
+            "type": "integer",
+            "title": "Max Score"
+          },
+          "partial_credit": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Partial Credit"
+          },
+          "accepted_expressions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Accepted Expressions"
+          },
+          "anticipated_errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Anticipated Errors"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "criterion_id",
+          "label",
+          "max_score",
+          "partial_credit",
+          "accepted_expressions",
+          "anticipated_errors"
+        ],
+        "title": "ItemSpecCriterion"
+      },
+      "ItemSpecRequest": {
+        "properties": {
+          "question": {
+            "$ref": "#/components/schemas/Question"
+          },
+          "rubric": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Rubric"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "ItemSpecRequest"
       },
       "Lesson": {
         "properties": {
@@ -1644,6 +1905,180 @@
           "assessments"
         ],
         "title": "ViewRequest"
+      },
+      "Worksheet": {
+        "properties": {
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "group_code": {
+            "type": "string",
+            "title": "Group Code"
+          },
+          "student_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Student Ids"
+          },
+          "student_count": {
+            "type": "integer",
+            "title": "Student Count"
+          },
+          "template_id": {
+            "type": "string",
+            "title": "Template Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "objective": {
+            "type": "string",
+            "title": "Objective"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "const": 10,
+            "title": "Duration Minutes",
+            "default": 10
+          },
+          "materials": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Materials"
+          },
+          "instructions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Instructions"
+          },
+          "diagram": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "additionalProperties": {
+                    "items": {
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "type": "object"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diagram"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityStage"
+            },
+            "type": "array",
+            "title": "Stages"
+          },
+          "teacher_prompts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Teacher Prompts"
+          },
+          "selection_reason": {
+            "type": "string",
+            "title": "Selection Reason"
+          },
+          "observation_criteria": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Observation Criteria"
+          },
+          "history_usage": {
+            "type": "string",
+            "title": "History Usage"
+          },
+          "creates_new_assessment_questions": {
+            "type": "boolean",
+            "const": false,
+            "title": "Creates New Assessment Questions",
+            "default": false
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "group_code",
+          "student_ids",
+          "student_count",
+          "template_id",
+          "title",
+          "objective",
+          "materials",
+          "instructions",
+          "stages",
+          "teacher_prompts",
+          "selection_reason",
+          "observation_criteria",
+          "history_usage"
+        ],
+        "title": "Worksheet"
+      },
+      "WorksheetRequest": {
+        "properties": {
+          "lesson_id": {
+            "type": "string",
+            "title": "Lesson Id"
+          },
+          "group_code": {
+            "type": "string",
+            "title": "Group Code"
+          },
+          "assessments": {
+            "items": {
+              "$ref": "#/components/schemas/Assessment"
+            },
+            "type": "array",
+            "title": "Assessments"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/Assessment"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "teacher_note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Teacher Note",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "group_code",
+          "assessments"
+        ],
+        "title": "WorksheetRequest"
       }
     }
   }

@@ -41,3 +41,34 @@ def health():
 from .vision import recognize_pdf
 @app.post("/ai/recognize/pdf",response_model=Recognition)
 def recognize_pdf_route(req:DocumentRecognitionRequest): return invoke(recognize_pdf,req,provider())
+
+from .item_spec import (
+    ItemSpecRequest,
+    ItemSpec,
+    generate_item_spec
+)
+
+from .worksheet import (
+    WorksheetRequest,
+    Worksheet,
+    generate_worksheet
+)
+
+
+@app.post("/ai/item-spec", response_model=ItemSpec)
+def item_spec_route(req: ItemSpecRequest):
+    return invoke(
+        generate_item_spec,
+        req,
+        provider()
+    )
+
+
+@app.post("/ai/worksheet", response_model=Worksheet)
+def worksheet_route(req: WorksheetRequest):
+    return invoke(
+        generate_worksheet,
+        req,
+        provider()
+    )
+
